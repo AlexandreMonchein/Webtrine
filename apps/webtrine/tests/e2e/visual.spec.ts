@@ -5,6 +5,7 @@ import {
   getTestCustomers,
   loadCustomerConfig,
 } from "./fixtures/customer";
+import { mockGoogleReviews } from "./fixtures/reviews";
 
 /**
  * Visual Regression Testing for All Clients
@@ -48,6 +49,7 @@ test.describe("Visual Regression Tests", () => {
               width: viewport.width,
               height: viewport.height,
             });
+            await mockGoogleReviews(page);
           });
 
           // Dynamically create tests for each route
@@ -270,6 +272,22 @@ test.describe("Visual Regression Tests", () => {
                 },
                 undefined,
                 "carousel freeze",
+              );
+
+              // Show the first testimonial slide: autoplay may have moved it
+              // before the timers were cleared. DOM click (no hover), so the
+              // mouseleave handler does not restart autoplay.
+              // eslint-disable-next-line no-await-in-loop
+              await safeEvaluate(
+                () => {
+                  document
+                    .querySelectorAll<HTMLElement>(
+                      '[aria-label="Aller au slide 1"]',
+                    )
+                    .forEach((dot) => dot.click());
+                },
+                undefined,
+                "testimonials first slide",
               );
 
               // Scroll back to top

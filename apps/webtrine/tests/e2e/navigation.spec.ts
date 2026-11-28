@@ -5,6 +5,7 @@ import {
   getTestCustomers,
   loadCustomerConfig,
 } from "./fixtures/customer";
+import { mockGoogleReviews } from "./fixtures/reviews";
 
 /**
  * E2E Tests - Navigation and User Flows
@@ -32,6 +33,10 @@ test.describe("E2E Navigation Tests", () => {
           console.warn(`Could not load config for ${customer}:`, error);
           routes = [{ name: "Home", path: "/" }];
         }
+      });
+
+      test.beforeEach(async ({ page }) => {
+        await mockGoogleReviews(page);
       });
 
       test("should navigate through all pages", async ({ page }) => {
