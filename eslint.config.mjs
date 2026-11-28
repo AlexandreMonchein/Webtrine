@@ -1,7 +1,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { includeIgnoreFile } from "@eslint/compat";
+import { fixupPluginRules, includeIgnoreFile } from "@eslint/compat";
 import pluginJs from "@eslint/js";
 import stylistic from "@stylistic/eslint-plugin";
 import jsxA11y from "eslint-plugin-jsx-a11y";
@@ -19,6 +19,11 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const gitignorePath = path.resolve(__dirname, ".gitignore");
+
+// eslint-plugin-react and eslint-plugin-jsx-a11y still call context methods
+// removed in ESLint 10 (e.g. context.getFilename): fixupPluginRules shims them.
+const reactPluginCompat = fixupPluginRules(reactPlugin);
+const jsxA11yCompat = fixupPluginRules(jsxA11y);
 
 export default tseslint.config([
   includeIgnoreFile(gitignorePath),
@@ -60,6 +65,7 @@ export default tseslint.config([
   ...tseslint.configs.recommended,
   {
     ...reactPlugin.configs.flat.recommended,
+    plugins: { react: reactPluginCompat },
     name: "plugin/react",
     settings: {
       react: {
@@ -83,6 +89,7 @@ export default tseslint.config([
   ...importConfigs,
   {
     ...jsxA11y.flatConfigs.strict,
+    plugins: { "jsx-a11y": jsxA11yCompat },
     name: "plugin/jsx-a11y",
   },
   baseConfig,
