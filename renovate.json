@@ -9,5 +9,12 @@
   "automerge": false,
   "minimumReleaseAge": "3 days",
   "prConcurrentLimit": 5,
-  "rebaseWhen": "behind-base-branch"
+  "rebaseWhen": "behind-base-branch",
+  "packageRules": [
+    {
+      "description": "TypeScript 7 ships no JS API, which typescript-eslint, Storybook and the CSS-modules editor plugin need. Revisit once typescript-eslint supports TS >= 7.1: https://github.com/typescript-eslint/typescript-eslint/issues/10940",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7.0.0"
+    }
+  ]
 }
