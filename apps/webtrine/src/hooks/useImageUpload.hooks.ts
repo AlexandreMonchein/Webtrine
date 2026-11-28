@@ -77,7 +77,7 @@ export const useImageUpload = ({ feature, t }: UseImageUploadConfig) => {
         }
       } catch (error) {
         console.error("Image compression error:", error);
-        throw new Error("Image compression failed");
+        throw new Error("Image compression failed", { cause: error });
       }
     },
     [feature.type, config],
@@ -107,7 +107,7 @@ export const useImageUpload = ({ feature, t }: UseImageUploadConfig) => {
         }
       } catch (error) {
         console.error("Image reduction error:", error);
-        throw new Error("Image reduction failed");
+        throw new Error("Image reduction failed", { cause: error });
       }
     },
     [feature.type],
