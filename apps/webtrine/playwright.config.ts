@@ -46,6 +46,9 @@ export default defineConfig({
     /* Base URL to use in actions like `await page.goto('/')` */
     baseURL: process.env.PLAYWRIGHT_BASE_URL || "http://localhost:3000",
 
+    /* French browser: tests assert against config.fr.json */
+    locale: "fr-FR",
+
     /* Collect trace when retrying the failed test */
     trace: "on-first-retry",
 

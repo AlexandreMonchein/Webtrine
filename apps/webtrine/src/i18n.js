@@ -7,6 +7,16 @@ import { getCustomer } from "./customer.utils";
 
 const customer = getCustomer();
 
+// Langues du client = ses fichiers config.{lng}.json. Les codes régionaux
+// détectés ("fr-FR", "en-US") sont ramenés à "fr" / "en" (cf. `detection`),
+// toute autre langue retombe sur fallbackLng.
+const supportedLngs = Object.keys(
+  import.meta.glob("../config/customer/*/config.*.json"),
+)
+  .map((path) => path.match(/customer\/([^/]+)\/config\.([^.]+)\.json$/))
+  .filter((match) => match?.[1] === customer)
+  .map((match) => match[2]);
+
 i18n
   .use(
     resourcesToBackend(
@@ -18,6 +28,8 @@ i18n
   .init({
     debug: import.meta.env.DEV,
     fallbackLng: "fr",
+    supportedLngs,
+    detection: { convertDetectedLanguage: (lng) => lng.split("-")[0] },
     interpolation: { escapeValue: false },
 
     // Configuration native i18next pour gérer les valeurs null
