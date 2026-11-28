@@ -30,27 +30,5 @@
     "analyze:unused": "pnpm --filter webtrine-app analyze:unused",
     "dev:simulator": "VITE_NO_OPEN=true pnpm --parallel --filter webtrine-app --filter webtrine-simulator dev",
     "test:simulator": "pnpm --filter webtrine-simulator test"
-  },
-  "pnpm": {
-    "overrides": {
-      "jackspeak": "4.2.3"
-    },
-    "onlyBuiltDependencies": [
-      "@parcel/watcher",
-      "cwebp-bin",
-      "esbuild",
-      "gifsicle",
-      "jpegtran-bin",
-      "mozjpeg",
-      "optipng-bin",
-      "pngquant-bin",
-      "sharp"
-    ],
-    "ignoredBuiltDependencies": [
-      "core-js",
-      "core-js-pure",
-      "less",
-      "msw"
-    ]
   }
 }

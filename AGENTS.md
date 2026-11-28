@@ -20,8 +20,8 @@ repo root (e.g. `pnpm lint src/App.tsx` lints `apps/webtrine/src/App.tsx`).
 
 - **Frontend**: React 19, Redux Toolkit, CSS Modules + Styled Components (migration en cours), TypeScript
 - **Build Tools**: Vite 8 avec plugins personnalisés
-- **Package Manager**: pnpm (v10)
-- **Node**: v24 (>= 24.22.1)
+- **Package Manager**: pnpm (v12) — réglages pnpm (`overrides`, `allowBuilds`, `publicHoistPattern`) dans `pnpm-workspace.yaml` uniquement (plus lus depuis `.npmrc` ni le champ `pnpm` de `package.json`)
+- **Node**: v26
 - **Design System**: Système de composants réutilisables dans `apps/webtrine/src/design-system/`
 - **Documentation**: Storybook 10
 
@@ -140,8 +140,8 @@ VITE_CUSTOMER=showcase pnpm dev:serve
 ### Storybook (Design System)
 
 ```bash
-# Démarrer Storybook en mode développement
-pnpm storybook
+# Démarrer Storybook en mode développement (port 6006)
+pnpm dev:storybook
 
 # Build Storybook pour la production
 pnpm build:storybook
@@ -642,7 +642,7 @@ apps/webtrine/          # Note: config/eslint/ et eslint.config.mjs (partagés) 
 
 - **Commandes**: Voir section "Build and test commands"
 - **Architecture**: Voir section "Multi-Tenant Architecture"
-- **Design System**: Documentation Storybook (pnpm storybook)
+- **Design System**: Documentation Storybook (pnpm dev:storybook)
 - **Composants**: Stories dans `apps/webtrine/src/design-system/**/**.stories.tsx`
 
 ### Workflows Courants

@@ -181,6 +181,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  jackspeak: 4.2.3
+
 importers:
 
   .: {}

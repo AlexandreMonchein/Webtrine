@@ -1,2 +1,34 @@
 packages:
   - apps/*
+
+# pnpm >= 11 only reads its settings from this file (no longer from the
+# "pnpm" field of package.json nor from .npmrc).
+
+overrides:
+  jackspeak: 4.2.3
+
+# Dependencies allowed (true) or denied (false) to run install scripts.
+# pnpm >= 11 fails the install on any dependency with an unlisted script.
+allowBuilds:
+  "@parcel/watcher": true
+  cwebp-bin: true
+  esbuild: true
+  gifsicle: true
+  jpegtran-bin: true
+  mozjpeg: true
+  optipng-bin: true
+  pngquant-bin: true
+  sharp: true
+  core-js: false
+  core-js-pure: false
+  less: false
+  msw: false
+
+# Root eslint.config.mjs + config/eslint/*.mjs import these packages; they
+# must be publicly hoisted to root node_modules. Any NEW import in those
+# config files whose package name matches none of these patterns must get
+# its own entry here.
+publicHoistPattern:
+  - "*eslint*"
+  - "*prettier*"
+  - globals
