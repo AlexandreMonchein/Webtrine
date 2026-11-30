@@ -5,6 +5,7 @@ import {
   getTestCustomers,
   loadCustomerConfig,
 } from "./fixtures/customer";
+import { mockImages } from "./fixtures/images";
 import { mockGoogleReviews } from "./fixtures/reviews";
 
 /**
@@ -50,6 +51,7 @@ test.describe("Visual Regression Tests", () => {
               height: viewport.height,
             });
             await mockGoogleReviews(page);
+            await mockImages(page);
           });
 
           // Dynamically create tests for each route
