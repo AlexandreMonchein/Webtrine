@@ -3,6 +3,24 @@
 /* Global Styles - Project default theme for ALL customers */
 
 /* ========================================
+   SHARED TOKENS
+   Same for every customer: not overridable from style.config.json
+   ======================================== */
+
+:root {
+  /* Typography */
+  --navbar-font-size: 1rem;
+  --subtitle-font-size: 1.5rem;
+  --text-font-size: 1rem;
+  --description-font-size: 0.875rem;
+
+  /* Layers */
+  --z-index-navbars: 1000;
+  --z-index-text: 100;
+  --z-index-backgrounds: 1;
+}
+
+/* ========================================
    ACCESSIBILITY
    ======================================== */
 

@@ -1,11 +1,4 @@
 {
-  "navbar-font-size": "16px",
-  "subtitle-font-size": "32px",
-  "text-font-size": "24px",
-  "description-font-size": "16px",
-  "z-index-navbars": 3,
-  "z-index-text": 2,
-  "z-index-backgrounds": 1,
   "theme-color-primary": "#FFFFFF",
   "theme-color-secondary": "#562F0C",
   "theme-color-tertiary": "#000000",

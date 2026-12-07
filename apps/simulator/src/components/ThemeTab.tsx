@@ -6,13 +6,13 @@ import type { StyleConfig } from "../types";
 
 type LoadState = "idle" | "loading" | "loaded" | "error";
 type SaveState = "saved" | "saving" | "error";
-type FieldKind = "color" | "number" | "text";
+type FieldKind = "color" | "text";
 
 const HEX_COLOR_PATTERN = /^#[0-9a-fA-F]{6}$/;
 
-/** Real apt235 style.config.json keys: theme-color-* (6-digit hex ->
- * color picker, anything else -> text), *font-size* (text — values are
- * CSS lengths like "1rem", not plain numbers), z-index-* (number). */
+/** style.config.json keys: theme-color-* (6-digit hex -> color picker,
+ * anything else -> text). Font sizes and z-indexes are shared tokens in
+ * webtrine's globalStyle.css, not per-customer config. */
 const kindForKey = (key: string, value: unknown): FieldKind => {
   if (
     key.startsWith("theme-color-") &&
@@ -21,8 +21,6 @@ const kindForKey = (key: string, value: unknown): FieldKind => {
   ) {
     return "color";
   }
-  if (key.includes("font-size")) return "text";
-  if (key.startsWith("z-index-")) return "number";
   return "text";
 };
 
@@ -30,12 +28,6 @@ const stringify = (value: unknown): string => {
   if (typeof value === "string") return value;
   if (value === null || value === undefined) return "";
   return String(value);
-};
-
-const inputTypeForKind = (kind: FieldKind): "color" | "number" | "text" => {
-  if (kind === "color") return "color";
-  if (kind === "number") return "number";
-  return "text";
 };
 
 const saveStatusText = (
@@ -128,7 +120,7 @@ function ThemeTab() {
             <div className="theme-row" key={key}>
               <label>{key}</label>
               <input
-                type={inputTypeForKind(kind)}
+                type={kind}
                 value={stringValue}
                 onChange={(event) => onChange(key, event.target.value)}
               />

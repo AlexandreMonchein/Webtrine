@@ -145,16 +145,13 @@ Webtrine/
 
 ```json
 {
-  "navbar-font-size": "1rem",
-  "subtitle-font-size": "1.5rem",
-  "z-index-navbars": "1000",
   "theme-color-primary": "#1a1a1a",
   "theme-color-secondary": "#ffffff",
   "theme-color-hover": "#e0e0e0"
 }
 ```
 
-**Variables disponibles** : `*-font-size`, `z-index-*`, `theme-color-*` (primary/secondary/tertiary/quaternary/quinary, utility-1/2/3/4, hover, background-1/2, foreground-1/2/3)
+**Variables disponibles** : `theme-color-*` uniquement (primary/secondary/tertiary/quaternary/quinary, utility-1/2/3/4, hover, background-1/2/3, foreground-1/2). Les `*-font-size` et `z-index-*` sont communs à tous les clients, dans `src/theme/customer/default/globalStyle.css`.
 
 ### Données Structurées (SEO)
 
@@ -350,13 +347,6 @@ Après avoir ajouté les données structurées :
 ```css
 /* MyClient - CSS Variables */
 :root {
-  /* Typography */
-  --navbar-font-size: var(--navbar-font-size-override, 1rem);
-  --subtitle-font-size: var(--subtitle-font-size-override, 1.5rem);
-
-  /* Z-index */
-  --z-index-navbars: var(--z-index-navbars-override, 1000);
-
   /* Colors */
   --theme-color-primary: var(--theme-color-primary-override, #000);
   --theme-color-secondary: var(--theme-color-secondary-override, #333);

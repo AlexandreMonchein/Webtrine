@@ -2,21 +2,6 @@
 
 :root {
   /* ============================================
-     TYPOGRAPHY
-     ============================================ */
-  --navbar-font-size: var(--navbar-font-size-override, 1rem);
-  --subtitle-font-size: var(--subtitle-font-size-override, 1.5rem);
-  --text-font-size: var(--text-font-size-override, 1rem);
-  --description-font-size: var(--description-font-size-override, 0.875rem);
-
-  /* ============================================
-     Z-INDEX
-     ============================================ */
-  --z-index-navbars: var(--z-index-navbars-override, 1000);
-  --z-index-text: var(--z-index-text-override, 100);
-  --z-index-backgrounds: var(--z-index-backgrounds-override, 1);
-
-  /* ============================================
      BRAND PALETTE
      ============================================ */
   --theme-color-primary: var(--theme-color-primary-override, #000);

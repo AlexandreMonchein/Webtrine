@@ -105,7 +105,7 @@ Webtrine est un kit de vitrine que chaque commerce habille à ses couleurs. Les 
 
 L'ambiance est chaleureuse, soignée et accessible. Les formes sont arrondies (boutons pilule, cartes à coins doux), le relief est discret et ne se renforce qu'en réponse à une interaction, et le mouvement reste court. La structure est sobre et lisible pour que l'identité du client porte la page, et pour que chaque visiteur, y compris au clavier, au lecteur d'écran ou en basse vision, s'y retrouve sans effort.
 
-Le système est piloté par des tokens : chaque composant lit des rôles (`--theme-color-*`, `--*-font-size`, `--z-index-*`) et chaque client remplit ces rôles dans son `config/customer/{client}/style.config.json`. Les valeurs de ce fichier sont celles de la maison Webtrine (client `webtrine`) ; les autres clients les remplacent. Effets d'agence tape-à-l'œil refusés : pas de parallaxe, pas d'animation lourde, rien qui ralentisse ou gêne la lecture.
+Le système est piloté par des tokens : chaque composant lit des rôles. Les couleurs (`--theme-color-*`) sont remplies par chaque client dans son `config/customer/{client}/style.config.json` ; les valeurs de ce fichier sont celles de la maison Webtrine (client `webtrine`) et les autres clients les remplacent. Les tailles (`--*-font-size`) et les plans (`--z-index-*`) sont communs à tous les clients, définis une seule fois dans `src/theme/customer/default/globalStyle.css`. Effets d'agence tape-à-l'œil refusés : pas de parallaxe, pas d'animation lourde, rien qui ralentisse ou gêne la lecture.
 
 **Key Characteristics:**
 - Composants partagés, identité 100 % client via les tokens.
@@ -155,9 +155,9 @@ La palette est un contrat de rôles : cinq couleurs de marque, une couleur de su
 - **Headline** (700, 3rem, interligne 1.5) : `h1` global hors bannière.
 - **Title** (700, 1.5rem puis 2rem dès 1440px, interligne 1.5) : `h2` de section, avec 24px de marge interne verticale héritée du style global.
 - **Body** (400, 1rem, puis 1.125rem dès 1440px et 1.5rem dès 1920px, interligne 1.5) : paragraphes et listes. Les tailles suivent des mots-clés navigateur (`medium`, `large`, `x-large`).
-- **Label** (400, `--description-font-size`, 16px chez la plupart des clients) : libellés de formulaire, aides, petites mentions.
+- **Label** (400, `--description-font-size`, 0.875rem pour tous les clients) : libellés de formulaire, aides, petites mentions.
 
-Les tokens `--navbar-font-size`, `--subtitle-font-size`, `--text-font-size` et `--description-font-size` sont réglés par client dans `style.config.json`.
+Les tokens `--navbar-font-size`, `--subtitle-font-size`, `--text-font-size` et `--description-font-size` sont communs à tous les clients et définis dans `src/theme/customer/default/globalStyle.css` ; ils ne se règlent pas dans `style.config.json`.
 
 ### Named Rules
 **The Readable First Rule.** Les titres posés sur une image gardent un interligne serré (1.1) et une ombre portée légère ; le texte courant ne descend jamais sous 1rem.

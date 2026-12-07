@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "sk modernist",
+        "createdAt": "2026-12-07T14:35:21.502Z",
+        "reason": "DESIGN.md Typography documents it: 'SK Modernist et SK Modernist Mono pour APT.235' and 'APT.235 utilise SK Modernist' in its variables.css"
+      }
+    ]
+  }
+}

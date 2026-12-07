@@ -100,23 +100,3 @@ export const Default: Story = {
     },
   },
 };
-
-export const ShortDescription: Story = {
-  args: {
-    datas: {
-      name: "artistDescription h1 name data-1",
-      instagram: "artistDescription span instagram data-1",
-      tagline: "artistDescription p tagline data-1",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      images: [
-        "/assets/storybook/placeholder_square.webp",
-        "/assets/storybook/placeholder_vertical.webp",
-        "/assets/storybook/placeholder_horizontal.webp",
-      ],
-      intervalBetweenImages: 5000,
-      instagramUrl: "https://www.instagram.com/artistDescription_link_data-1",
-      contactUrl: "mailto:artistDescription_email_data-1",
-    },
-  },
-};
