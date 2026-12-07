@@ -100,6 +100,29 @@ Le projet utilise un système de templates basé sur JSON permettant de composer
 }
 ```
 
+# Skill routing
+
+Les conventions de ce fichier priment sur celles d'un skill : CSS Modules imbriqués, variables `style.config.json`, nommage, stories en français, format de commit. Quand plusieurs skills correspondent, suivre ce tableau ; un slash command tapé par l'utilisateur prime sur le tableau.
+
+| Tâche | Skills, dans l'ordre |
+|---|---|
+| Nouveau composant DS | `component-creation` → `impeccable critique` puis `polish` → `emil:*` si animation |
+| Variante client d'un composant existant | édition directe : valeur de la prop `variant` + classe CSS Module + story, activée via `"variant"` dans les `datas` de la config client → `impeccable polish` |
+| Nouveau client ou nouvelle page | `hallmark` (direction) → `ui-ux-pro-max` (palette et typographie du `style.config.json`) → `component-creation` par composant manquant |
+| Styled Components → CSS Modules | `css-modules-migration` |
+| Refacto lisibilité | `mattpocock-skills:codebase-design` → `/simplify` |
+| Performance | `mattpocock-skills:diagnosing-bugs`, mesure avant/après |
+| Bug | `superpowers:systematic-debugging` |
+| SEO | `claude-seo:*` (`seo-technical`, `seo-schema`, `seo-hreflang`, `seo-local`, `seo-sitemap`) |
+| Textes clients (`lang/customer/*`) | `marketing-skills:copywriting` → `humanizer` |
+| Vérification visuelle | `pnpm test:e2e:<client>` + Storybook ; `emil:fix-layout-shift` ou `emil:break-ui` sur une régression ; `impeccable audit` pour a11y et responsive |
+| Relecture d'un spec ou d'un plan (`docs/`) | `egm:egm-review` |
+| Avant d'annoncer « terminé » | `superpowers:verification-before-completion` |
+
+- **Brainstorming** : `component-creation` en tient lieu pour un composant isolé ; `superpowers:brainstorming` pour une fonctionnalité qui touche plusieurs composants ou la config.
+- **Doublons** : TDD → `superpowers:test-driven-development` ; revue de code → `/code-review`.
+- **`caveman` et `ponytail`** s'activent à chaque prompt : ils règlent le ton et la taille du diff, et s'effacent devant ce fichier et devant les fichiers qu'impose un skill (les 6 de `component-creation`).
+
 # Build and test commands
 
 ## 🚀 Development Commands
