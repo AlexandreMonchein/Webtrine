@@ -4,20 +4,15 @@ import "leaflet-gesture-handling/dist/leaflet-gesture-handling.css";
 import { icon } from "leaflet";
 import { GestureHandling } from "leaflet-gesture-handling";
 import { ReactElement, useEffect, useState } from "react";
-import { Marker, TileLayer, useMap, useMapEvents } from "react-leaflet";
-
 import {
-  BigTitle,
-  Container,
-  List,
-  ListContainer,
-  ListItem,
-  ListItemText,
-  ListSection,
   MapContainer,
-  Section,
-  Title,
-} from "./leafletMap.styled";
+  Marker,
+  TileLayer,
+  useMap,
+  useMapEvents,
+} from "react-leaflet";
+
+import styles from "./leafletMap.module.css";
 import type { MapLeafletProps } from "./moduleLeafletMap.types";
 
 const ICON = icon({
@@ -66,13 +61,13 @@ export const MapLeaflet = (datas: MapLeafletProps): ReactElement | null => {
   };
 
   return (
-    <Section>
-      {bigTitle ? <BigTitle>{bigTitle}</BigTitle> : null}
-      <Container>
-        <List>
-          <ListSection>
-            <Title>{title}</Title>
-            <ListItem
+    <section className={styles.section}>
+      {bigTitle ? <h2 className={styles.bigTitle}>{bigTitle}</h2> : null}
+      <div className={styles.container}>
+        <div className={styles.list}>
+          <div className={styles.listSection}>
+            <h2 className={styles.title}>{title}</h2>
+            <div
               key={places[0].id}
               onClick={() => {
                 setSelectedPosition([
@@ -82,28 +77,29 @@ export const MapLeaflet = (datas: MapLeafletProps): ReactElement | null => {
               }}
             >
               {places[0].address ? (
-                <ListItemText>{places[0].address}</ListItemText>
+                <p className={styles.listItemText}>{places[0].address}</p>
               ) : null}
               {places[0].phone ? (
-                <ListItemText>{places[0].phone}</ListItemText>
+                <p className={styles.listItemText}>{places[0].phone}</p>
               ) : null}
-            </ListItem>
-          </ListSection>
+            </div>
+          </div>
           {openTimes ? (
-            <ListSection>
-              <Title>{openTimesTitle}</Title>
-              <ListContainer>
+            <div className={styles.listSection}>
+              <h2 className={styles.title}>{openTimesTitle}</h2>
+              <div className={styles.listContainer}>
                 {openTimes.map((openTime) => (
-                  <ListItem key={`${openTime.days}-${openTime.hours}`}>
-                    <ListItemText>{openTime.days}</ListItemText>
-                    <ListItemText>{openTime.hours}</ListItemText>
-                  </ListItem>
+                  <div key={`${openTime.days}-${openTime.hours}`}>
+                    <p className={styles.listItemText}>{openTime.days}</p>
+                    <p className={styles.listItemText}>{openTime.hours}</p>
+                  </div>
                 ))}
-              </ListContainer>
-            </ListSection>
+              </div>
+            </div>
           ) : null}
-        </List>
+        </div>
         <MapContainer
+          className={styles.mapContainer}
           id="map-id"
           center={selectedPosition}
           zoom={zoom}
@@ -132,7 +128,7 @@ export const MapLeaflet = (datas: MapLeafletProps): ReactElement | null => {
           <LocationMarker />
           {init && <GestureHandlingSetter />}
         </MapContainer>
-      </Container>
-    </Section>
+      </div>
+    </section>
   );
 };

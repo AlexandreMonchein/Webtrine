@@ -1,11 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import styled from "styled-components";
 
-const WithLink = styled(Link)`
-  position: relative;
-  width: 100%;
-`;
+import styles from "./link.module.css";
 
 type ConditionalLinkProps = {
   children: ReactNode;
@@ -21,9 +17,9 @@ export default function ConditionalLink({
   state,
 }: ConditionalLinkProps) {
   return !!condition && to ? (
-    <WithLink to={to} state={state}>
+    <Link className={styles.withLink} to={to} state={state}>
       {children}
-    </WithLink>
+    </Link>
   ) : (
     <>{children}</>
   );

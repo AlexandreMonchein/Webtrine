@@ -1,25 +1,8 @@
+import classNames from "classnames";
 import DOMPurify from "dompurify";
 import React, { useEffect, useRef, useState } from "react";
 
-import {
-  AccordionBody,
-  AccordionContainer,
-  AccordionContent,
-  AccordionHeader,
-  AccordionItem,
-  ChevronIcon,
-  Container,
-  EmptyState,
-  Header,
-  QuestionText,
-  Section,
-  Subtitle,
-  Tab,
-  TabPanel,
-  TabsContainer,
-  TabsList,
-  Title,
-} from "./q&a.styled";
+import styles from "./q&a.module.css";
 import { QAItem, QAProps } from "./q&a.types";
 
 const ChevronDownIcon = () => (
@@ -57,43 +40,54 @@ const AccordionItemComponent: React.FC<{
   };
 
   return (
-    <AccordionItem>
-      <AccordionHeader
-        $isExpanded={isExpanded}
+    <div className={styles.accordionItem}>
+      <button
+        type="button"
+        className={styles.accordionHeader}
         onClick={handleClick}
         onKeyDown={handleKeyDown}
         aria-expanded={isExpanded}
         aria-controls={`accordion-content-${item.id}`}
         id={`accordion-header-${item.id}`}
-        role="button"
       >
-        <QuestionText>{item.question}</QuestionText>
-        <ChevronIcon
-          $isExpanded={isExpanded}
+        <p className={styles.questionText}>{item.question}</p>
+        <svg
+          className={classNames(styles.chevronIcon, {
+            [styles.chevronIconExpanded]: isExpanded,
+          })}
           viewBox="0 0 24 24"
           fill="currentColor"
           aria-hidden="true"
         >
           <ChevronDownIcon />
-        </ChevronIcon>
-      </AccordionHeader>
-      <AccordionContent
-        $isExpanded={isExpanded}
-        $maxHeight={maxHeight}
+        </svg>
+      </button>
+      <div
+        className={classNames(styles.accordionContent, {
+          [styles.accordionContentCollapsed]: !isExpanded,
+        })}
+        style={
+          {
+            "--max-height": `${Math.max(maxHeight, 200)}px`,
+          } as React.CSSProperties
+        }
         tabIndex={-1}
       >
-        <AccordionBody
+        <div
+          className={styles.accordionBody}
           ref={contentRef}
           id={`accordion-content-${item.id}`}
           role="region"
           aria-labelledby={`accordion-header-${item.id}`}
+          // focusable when expanded so keyboard users can scroll the answer
+          // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
           tabIndex={isExpanded ? 0 : -1}
           dangerouslySetInnerHTML={{
             __html: DOMPurify.sanitize(item.answer),
           }}
         />
-      </AccordionContent>
-    </AccordionItem>
+      </div>
+    </div>
   );
 };
 
@@ -173,22 +167,29 @@ const QAComponent: React.FC<QAProps> = ({
   const currentItems = getCurrentItems();
 
   return (
-    <Section>
-      <Container>
+    <section className={styles.section}>
+      <div className={styles.container}>
         {(title || subtitle) && (
-          <Header>
-            {title && <Title>{title}</Title>}
-            {subtitle && <Subtitle>{subtitle}</Subtitle>}
-          </Header>
+          <div className={styles.header}>
+            {title && <h2 className={styles.title}>{title}</h2>}
+            {subtitle && <h3 className={styles.subtitle}>{subtitle}</h3>}
+          </div>
         )}
 
         {hasCategories && categories.length > 0 && (
-          <TabsContainer>
-            <TabsList role="tablist" aria-label="FAQ Categories">
+          <div className={styles.tabsContainer}>
+            <div
+              className={styles.tabsList}
+              role="tablist"
+              aria-label="FAQ Categories"
+            >
               {categories.map((category) => (
-                <Tab
+                <button
                   key={category.id}
-                  $isActive={activeTab === category.id}
+                  type="button"
+                  className={classNames(styles.tab, {
+                    [styles.tabActive]: activeTab === category.id,
+                  })}
                   onClick={() => handleTabChange(category.id)}
                   onKeyDown={(e) => handleTabKeyDown(e, category.id)}
                   role="tab"
@@ -198,23 +199,25 @@ const QAComponent: React.FC<QAProps> = ({
                   tabIndex={activeTab === category.id ? 0 : -1}
                 >
                   {category.label}
-                </Tab>
+                </button>
               ))}
-            </TabsList>
-          </TabsContainer>
+            </div>
+          </div>
         )}
 
         {hasCategories && categories.length > 0 ? (
           categories.map((category) => (
-            <TabPanel
+            <div
               key={category.id}
-              $isVisible={activeTab === category.id}
+              className={classNames(styles.tabPanel, {
+                [styles.tabPanelHidden]: activeTab !== category.id,
+              })}
               role="tabpanel"
               id={`tabpanel-${category.id}`}
               aria-labelledby={`tab-${category.id}`}
             >
               {category.items.length > 0 ? (
-                <AccordionContainer>
+                <div className={styles.accordionContainer}>
                   {category.items.map((item) => (
                     <AccordionItemComponent
                       key={item.id}
@@ -223,21 +226,21 @@ const QAComponent: React.FC<QAProps> = ({
                       onToggle={() => handleAccordionToggle(item.id)}
                     />
                   ))}
-                </AccordionContainer>
+                </div>
               ) : (
-                <EmptyState>
+                <div className={styles.emptyState}>
                   <span className="sr-only">
                     Aucune question disponible dans cette catégorie
                   </span>
                   Aucune question disponible
-                </EmptyState>
+                </div>
               )}
-            </TabPanel>
+            </div>
           ))
         ) : (
           <div role="main">
             {currentItems.length > 0 ? (
-              <AccordionContainer>
+              <div className={styles.accordionContainer}>
                 {currentItems.map((item) => (
                   <AccordionItemComponent
                     key={item.id}
@@ -246,17 +249,17 @@ const QAComponent: React.FC<QAProps> = ({
                     onToggle={() => handleAccordionToggle(item.id)}
                   />
                 ))}
-              </AccordionContainer>
+              </div>
             ) : (
-              <EmptyState>
+              <div className={styles.emptyState}>
                 <span className="sr-only">Aucune question disponible</span>
                 Aucune question disponible
-              </EmptyState>
+              </div>
             )}
           </div>
         )}
-      </Container>
-    </Section>
+      </div>
+    </section>
   );
 };
 

@@ -1,7 +1,6 @@
-import { PopupButton } from "react-calendly";
-import styled from "styled-components";
+@import url("../../../custom-media.css");
 
-export const CalendlyButton = styled(PopupButton)`
+.calendlyButton {
   border-radius: 50px;
   padding: 15px 30px;
   white-space: nowrap;
@@ -23,11 +22,11 @@ export const CalendlyButton = styled(PopupButton)`
     transform: translateX(-50%);
     width: 0%;
     height: 2px;
-    background-color: currentColor;
+    background-color: currentcolor;
   }
 
   &:hover::after,
   &:focus-visible::after {
     width: 80%;
   }
-`;
+}

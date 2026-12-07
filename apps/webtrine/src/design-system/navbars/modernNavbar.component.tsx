@@ -1,8 +1,9 @@
+import classNames from "classnames";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 
 import { getClient } from "../../store/state.selector";
-import * as S from "./modernNavbar.styled";
+import styles from "./modernNavbar.module.css";
 import type { ModernNavbarProps, NavItem } from "./modernNavbar.types";
 
 const ModernNavbar: React.FC<ModernNavbarProps> = (props) => {
@@ -88,14 +89,17 @@ const ModernNavbar: React.FC<ModernNavbarProps> = (props) => {
     const isSubMenuOpen = openSubMenu === item.label;
 
     return (
-      <S.NavItem
+      <div
+        className={styles.navItem}
         key={item.label}
         onMouseEnter={() => hasSubItems && handleSubMenuEnter(item.label)}
         onMouseLeave={handleSubMenuLeave}
       >
-        <S.NavLink
+        <a
+          className={classNames(styles.navLink, {
+            [styles.navLinkHasSubItems]: hasSubItems,
+          })}
           href={item.href || "#"}
-          $hasSubItems={hasSubItems}
           onClick={(e) => {
             if (hasSubItems && !item.href) {
               e.preventDefault();
@@ -106,27 +110,33 @@ const ModernNavbar: React.FC<ModernNavbarProps> = (props) => {
           aria-expanded={hasSubItems ? isSubMenuOpen : undefined}
         >
           {item.label}
-        </S.NavLink>
+        </a>
 
         {hasSubItems && (
-          <S.SubMenu $isOpen={isSubMenuOpen} role="menu">
+          <div
+            className={classNames(styles.subMenu, {
+              [styles.subMenuOpen]: isSubMenuOpen,
+            })}
+            role="menu"
+          >
             {item.subItems?.map((subItem) => (
-              <S.SubMenuItem
+              <a
+                className={styles.subMenuItem}
                 key={subItem.label}
                 href={subItem.href}
                 role="menuitem"
               >
-                <S.SubMenuItemTitle>{subItem.label}</S.SubMenuItemTitle>
+                <div className={styles.subMenuItemTitle}>{subItem.label}</div>
                 {subItem.description && (
-                  <S.SubMenuItemDescription>
+                  <div className={styles.subMenuItemDescription}>
                     {subItem.description}
-                  </S.SubMenuItemDescription>
+                  </div>
                 )}
-              </S.SubMenuItem>
+              </a>
             ))}
-          </S.SubMenu>
+          </div>
         )}
-      </S.NavItem>
+      </div>
     );
   };
 
@@ -135,10 +145,10 @@ const ModernNavbar: React.FC<ModernNavbarProps> = (props) => {
     const isExpanded = openMobileSubMenu === item.label;
 
     return (
-      <S.MobileNavItem key={item.label}>
-        <S.MobileNavLink
+      <div className={styles.mobileNavItem} key={item.label}>
+        <a
+          className={styles.mobileNavLink}
           href={hasSubItems ? "#" : item.href}
-          $hasSubItems={hasSubItems}
           onClick={(e) => {
             if (hasSubItems) {
               e.preventDefault();
@@ -150,48 +160,66 @@ const ModernNavbar: React.FC<ModernNavbarProps> = (props) => {
           aria-expanded={hasSubItems ? isExpanded : undefined}
         >
           {item.label}
-          {hasSubItems && <S.MobileExpandIcon $isExpanded={isExpanded} />}
-        </S.MobileNavLink>
+          {hasSubItems && (
+            <div
+              className={classNames(styles.mobileExpandIcon, {
+                [styles.mobileExpandIconExpanded]: isExpanded,
+              })}
+            />
+          )}
+        </a>
 
         {hasSubItems && (
-          <S.MobileSubMenu $isOpen={isExpanded}>
+          <div
+            className={classNames(styles.mobileSubMenu, {
+              [styles.mobileSubMenuOpen]: isExpanded,
+            })}
+          >
             {item.subItems?.map((subItem) => (
-              <S.MobileSubMenuItem
+              <a
+                className={styles.mobileSubMenuItem}
                 key={subItem.label}
                 href={subItem.href}
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {subItem.label}
-              </S.MobileSubMenuItem>
+              </a>
             ))}
-          </S.MobileSubMenu>
+          </div>
         )}
-      </S.MobileNavItem>
+      </div>
     );
   };
 
   return (
     <>
-      <S.NavbarContainer role="navigation" aria-label="Navigation principale">
-        <S.NavbarContent>
-          <S.NavbarInner>
+      <nav
+        className={styles.navbarContainer}
+        role="navigation"
+        aria-label="Navigation principale"
+      >
+        <div className={styles.navbarContent}>
+          <div className={styles.navbarInner}>
             {/* Logo */}
-            <S.LogoContainer>
-              <S.LogoLink href="/" aria-label="Accueil">
-                <S.LogoImage
+            <div className={styles.logoContainer}>
+              <a className={styles.logoLink} href="/" aria-label="Accueil">
+                <img
+                  className={styles.logoImage}
                   src={`${import.meta.env.BASE_URL}assets/${clientName}/icons/${logo.name}.webp`}
                   alt={logo.alt}
                 />
-              </S.LogoLink>
-            </S.LogoContainer>
+              </a>
+            </div>
 
             {/* Desktop Navigation */}
-            <S.DesktopNavigation>
+            <div className={styles.desktopNavigation}>
               {navigationItems.map(renderDesktopNavItem)}
-            </S.DesktopNavigation>
+            </div>
 
             {/* Mobile Menu Button */}
-            <S.MobileMenuButton
+            <button
+              type="button"
+              className={styles.mobileMenuButton}
               onClick={toggleMobileMenu}
               aria-label={
                 isMobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"
@@ -199,26 +227,37 @@ const ModernNavbar: React.FC<ModernNavbarProps> = (props) => {
               aria-expanded={isMobileMenuOpen}
               data-mobile-button
             >
-              <S.HamburgerIcon $isOpen={isMobileMenuOpen}>
+              <div
+                className={classNames(styles.hamburgerIcon, {
+                  [styles.hamburgerIconOpen]: isMobileMenuOpen,
+                })}
+              >
                 <span></span>
                 <span></span>
                 <span></span>
-              </S.HamburgerIcon>
-            </S.MobileMenuButton>
-          </S.NavbarInner>
-        </S.NavbarContent>
+              </div>
+            </button>
+          </div>
+        </div>
 
         {/* Mobile Menu */}
-        <S.MobileMenu $isOpen={isMobileMenuOpen} data-mobile-menu>
-          <S.MobileMenuContent>
+        <div
+          className={classNames(styles.mobileMenu, {
+            [styles.mobileMenuOpen]: isMobileMenuOpen,
+          })}
+          data-mobile-menu
+        >
+          <div className={styles.mobileMenuContent}>
             {navigationItems.map(renderMobileNavItem)}
-          </S.MobileMenuContent>
-        </S.MobileMenu>
-      </S.NavbarContainer>
+          </div>
+        </div>
+      </nav>
 
       {/* Backdrop */}
-      <S.Backdrop
-        $isOpen={isMobileMenuOpen}
+      <div
+        className={classNames(styles.backdrop, {
+          [styles.backdropOpen]: isMobileMenuOpen,
+        })}
         onClick={() => setIsMobileMenuOpen(false)}
         aria-hidden="true"
       />

@@ -1,0 +1,256 @@
+@import url("../../../custom-media.css");
+
+.section {
+  min-height: inherit;
+  padding: 20px 40px;
+
+  @media (--bp-min-large) {
+    padding: 40px 120px;
+  }
+}
+
+.container {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+
+  @media (--bp-min-large) {
+    margin-bottom: 40px;
+  }
+}
+
+.title {
+  color: var(--theme-color-tertiary);
+  margin: 0 0 12px;
+
+  @media (--bp-min-large) {
+    margin-bottom: 16px;
+  }
+}
+
+.subtitle {
+  color: var(--theme-color-tertiary);
+  margin: 0;
+  opacity: 0.8;
+}
+
+.tabsContainer {
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--theme-color-background-1);
+
+  @media (--bp-min-large) {
+    margin-bottom: 32px;
+  }
+}
+
+.tabsList {
+  display: flex;
+  overflow-x: auto;
+  justify-content: flex-start;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (--bp-min-medium) {
+    gap: 8px;
+    justify-content: center;
+  }
+}
+
+.tab {
+  padding: 12px 16px;
+  color: var(--theme-color-tertiary);
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  position: relative;
+  background: linear-gradient(
+      var(--theme-color-background-1),
+      var(--theme-color-background-1)
+    )
+    center bottom / 100% 0 no-repeat;
+  text-decoration: none;
+  transition:
+    background 300ms ease-in-out,
+    color 300ms ease-in-out;
+
+  &:hover,
+  &:focus {
+    background: linear-gradient(
+        var(--theme-color-quinary),
+        var(--theme-color-quinary)
+      )
+      center bottom / 100% 100% no-repeat;
+    color: var(--theme-color-tertiary);
+  }
+
+  &.tabActive {
+    color: var(--theme-color-tertiary);
+    border-bottom-color: var(--theme-color-tertiary);
+  }
+
+  @media (--bp-min-large) {
+    padding: 16px 24px;
+  }
+}
+
+.tabPanel {
+  display: block;
+
+  &.tabPanelHidden {
+    display: none;
+    visibility: hidden;
+
+    * {
+      pointer-events: none;
+    }
+  }
+}
+
+.accordionContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  @media (--bp-min-large) {
+    gap: 16px;
+  }
+}
+
+.accordionItem {
+  border: 1px solid var(--theme-color-background-1);
+  border-radius: 8px;
+  background: var(--theme-color-primary);
+  position: relative;
+
+  &:focus-within {
+    overflow: visible;
+  }
+}
+
+.accordionHeader {
+  width: 100%;
+  border: none;
+  padding: 16px 20px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 8px;
+  position: relative;
+  background: linear-gradient(
+      var(--theme-color-background-1),
+      var(--theme-color-background-1)
+    )
+    center bottom / 100% 0 no-repeat;
+  transition:
+    background 300ms ease-in-out,
+    color 300ms ease-in-out;
+
+  &:hover,
+  &:focus {
+    background: linear-gradient(
+        var(--theme-color-quinary),
+        var(--theme-color-quinary)
+      )
+      center bottom / 100% 100% no-repeat;
+    color: var(--theme-color-tertiary);
+  }
+
+  @media (--bp-min-large) {
+    padding: 20px 24px;
+  }
+}
+
+.questionText {
+  margin: 0;
+  flex: 1;
+  padding-right: 16px;
+  transition: color 0.2s ease;
+}
+
+.chevronIcon {
+  width: 20px;
+  height: 20px;
+  color: var(--theme-color-tertiary);
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+  flex-shrink: 0;
+
+  &.chevronIconExpanded {
+    transform: rotate(180deg);
+  }
+
+  @media (--bp-min-large) {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.accordionContent {
+  overflow: scroll;
+  max-height: var(--max-height);
+  opacity: 1;
+  transition:
+    max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.2s ease;
+
+  &:focus-within {
+    overflow: visible;
+  }
+
+  &.accordionContentCollapsed {
+    max-height: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.accordionBody {
+  padding: 20px 20px 16px;
+  color: var(--theme-color-tertiary);
+  border-radius: 0 0 8px 8px;
+  position: relative;
+
+  p {
+    margin: 0 0 16px;
+  }
+
+  ul,
+  ol {
+    margin: 0 0 16px;
+    padding-left: 20px;
+  }
+
+  li {
+    margin-bottom: 8px;
+  }
+
+  strong {
+    color: var(--theme-color-tertiary);
+  }
+
+  @media (--bp-min-large) {
+    padding: 24px;
+  }
+}
+
+.emptyState {
+  text-align: center;
+  padding: 24px 16px;
+  color: var(--theme-color-tertiary);
+  opacity: 0.6;
+
+  @media (--bp-min-large) {
+    padding: 40px 20px;
+  }
+}

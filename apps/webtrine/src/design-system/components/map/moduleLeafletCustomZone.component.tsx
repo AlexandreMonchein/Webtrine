@@ -11,9 +11,16 @@ import {
 import * as L from "leaflet";
 import { GestureHandling } from "leaflet-gesture-handling";
 import { ReactElement, useEffect, useRef, useState } from "react";
-import { GeoJSON, Marker, Polyline, TileLayer, useMap } from "react-leaflet";
+import {
+  GeoJSON,
+  MapContainer,
+  Marker,
+  Polyline,
+  TileLayer,
+  useMap,
+} from "react-leaflet";
 
-import { PrivateZoneContainer } from "./leafletMap.styled";
+import styles from "./leafletMap.module.css";
 
 // Initialiser GestureHandling avec Leaflet
 if (typeof window !== "undefined" && L) {
@@ -2362,7 +2369,8 @@ const MapLeafletZone = (): ReactElement => {
   };
 
   return (
-    <PrivateZoneContainer
+    <MapContainer
+      className={styles.privateZoneContainer}
       center={[45.5, 4.5]}
       zoom={5}
       scrollWheelZoom={true}
@@ -2434,7 +2442,7 @@ const MapLeafletZone = (): ReactElement => {
 
       <FitBoundsToPolyline positions={centerZone} />
       {init && <GestureHandlingSetter />}
-    </PrivateZoneContainer>
+    </MapContainer>
   );
 };
 

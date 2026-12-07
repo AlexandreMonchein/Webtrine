@@ -1,0 +1,81 @@
+@import url("../../../custom-media.css");
+
+.section {
+  position: relative;
+  padding: 20px 40px;
+  color: var(--theme-color-tertiary);
+  overflow: hidden;
+
+  @media (--bp-min-large) {
+    padding: 40px 120px;
+  }
+
+  @media (--bp-min-wide) {
+    padding: 40px 480px;
+  }
+}
+
+.title {
+  color: var(--theme-color-quaternary);
+  text-align: center;
+}
+
+.description {
+  text-align: center;
+  padding-bottom: 24px;
+}
+
+.cardContainer {
+  display: grid;
+  gap: 1rem;
+  justify-items: center; /* Centre les cartes dans leurs colonnes */
+
+  /* Mode stack par défaut, et mobile en mode inline: toujours 1 colonne */
+  grid-template-columns: 1fr;
+
+  /* Mode inline (côte à côte) si displayInline = true */
+  &.displayInline {
+    /* Tablette et plus: pair 2 colonnes max, impair 3 colonnes max (--cols-md calculé dans le composant) */
+    @media (--bp-min-medium) {
+      grid-template-columns: repeat(var(--cols-md), 1fr);
+      justify-content: center;
+    }
+
+    /* Desktop large: pair 4 colonnes max, impair 3 colonnes max (--cols-xl calculé dans le composant) */
+    @media (width >= 1240px) {
+      grid-template-columns: repeat(var(--cols-xl), 1fr);
+      justify-content: center;
+    }
+  }
+}
+
+.card {
+  background: var(--theme-color-background-2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+  padding: 1rem;
+  width: -webkit-fill-available;
+  transition: box-shadow 0.3s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  &:hover,
+  &:focus {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    outline: none;
+  }
+}
+
+.cardImage {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1; /* Image carrée */
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.cardTitle {
+  font-weight: bold;
+}

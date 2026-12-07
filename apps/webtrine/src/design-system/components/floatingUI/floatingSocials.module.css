@@ -1,6 +1,6 @@
-import styled from "styled-components";
+@import url("../../../custom-media.css");
 
-export const FloatingContainer = styled.div`
+.floatingContainer {
   position: fixed;
   right: 20px;
   z-index: 1000;
@@ -13,9 +13,9 @@ export const FloatingContainer = styled.div`
   background: rgba(255, 255, 255, 0.95);
   border-radius: 1rem;
   border: 1px solid black;
-`;
+}
 
-export const SocialLogo = styled.div`
+.socialLogo {
   width: 24px;
   height: 24px;
-`;
+}

@@ -1,74 +1,64 @@
-import { Link } from "react-router-dom";
-import styled, { css } from "styled-components";
+@import url("../../../custom-media.css");
 
-import { bp } from "../../../breakpoint";
-import { breakpointNames } from "../../../breakpointDef";
-
-export const PricesContainer = styled.section`
+.pricesContainer {
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
   color: var(--theme-color-tertiary);
-
   position: relative;
-  padding: 40px 120px;
+  padding: 20px 40px;
 
-  ${bp.max(
-    breakpointNames.medium,
-    css`
-      padding: 20px 40px;
-    `,
-  )}
-`;
+  @media (--bp-min-large) {
+    padding: 40px 120px;
+  }
+}
 
-export const Title = styled.h2`
+.title {
   text-align: center;
-`;
+}
 
-export const SubTitle = styled.p``;
-
-export const PriceCardsContainer = styled.div`
+.priceCardsContainer {
   display: flex;
   gap: 40px;
   flex-wrap: wrap;
   justify-content: center;
-`;
+}
 
-export const PriceCard = styled.div`
+.priceCard {
   background: var(--theme-color-primary);
   padding: 40px 30px;
   border-radius: 10px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   width: 250px;
   text-align: center;
-`;
+}
 
-export const CardTitle = styled.h3`
+.cardTitle {
   font-size: 24px;
   margin-bottom: 10px;
   color: var(--theme-color-tertiary);
-`;
+}
 
-export const CardPrice = styled.p`
+.cardPrice {
   font-size: 32px;
   margin-bottom: 20px;
   color: var(--theme-color-utility-4);
-`;
+}
 
-export const FeaturesList = styled.ul`
+.featuresList {
   list-style: none;
   padding: 0;
-  margin: 0 0 20px 0;
-`;
+  margin: 0 0 20px;
+}
 
-export const FeatureItem = styled.li`
+.featureItem {
   font-size: 16px;
   color: var(--theme-color-tertiary);
   margin-bottom: 10px;
-`;
+}
 
-export const ActionButton = styled(Link)`
+.actionButton {
   padding: 10px 20px;
   font-size: 16px;
   color: var(--theme-color-primary);
@@ -82,4 +72,4 @@ export const ActionButton = styled(Link)`
   &:hover {
     filter: brightness(80%);
   }
-`;
+}

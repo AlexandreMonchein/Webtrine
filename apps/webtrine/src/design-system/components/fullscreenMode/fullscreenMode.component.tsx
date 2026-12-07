@@ -1,16 +1,10 @@
+import classNames from "classnames";
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { FocusTrapProvider } from "../../utils/focusTrap/focusTrap.provider";
 import { MODAL_TYPES } from "../../utils/focusTrap/type";
-import {
-  CloseButton,
-  FullscreenImage,
-  FullscreenOverlay,
-  ImageContainer,
-  ImageCounter,
-  NavButton,
-} from "./fullscreenMode.styled";
+import styles from "./fullscreenMode.module.css";
 
 export interface FullscreenModeProps {
   images: string[];
@@ -96,13 +90,16 @@ const FullscreenMode: React.FC<FullscreenModeProps> = ({
       type={MODAL_TYPES.FULLSCREEN_GALLERY}
       customAnchorId={anchorButtonId}
     >
-      <FullscreenOverlay
+      <div
+        className={styles.fullscreenOverlay}
         id="fullscreenGallery"
         onClick={() => {
           onClose();
         }}
       >
-        <CloseButton
+        <button
+          type="button"
+          className={styles.closeButton}
           id="fullscreenCloseButton"
           onClick={() => {
             onClose();
@@ -110,12 +107,13 @@ const FullscreenMode: React.FC<FullscreenModeProps> = ({
           aria-label="Fermer la galerie"
         >
           ×
-        </CloseButton>
+        </button>
 
         {showNavigation && images.length > 1 && (
           <>
-            <NavButton
-              $left={true}
+            <button
+              type="button"
+              className={classNames(styles.navButton, styles.navButtonLeft)}
               onClick={(e) => {
                 e.stopPropagation();
                 onPrev();
@@ -123,8 +121,10 @@ const FullscreenMode: React.FC<FullscreenModeProps> = ({
               aria-label="Image précédente"
             >
               ‹
-            </NavButton>
-            <NavButton
+            </button>
+            <button
+              type="button"
+              className={classNames(styles.navButton, styles.navButtonRight)}
               onClick={(e) => {
                 e.stopPropagation();
                 onNext();
@@ -132,23 +132,27 @@ const FullscreenMode: React.FC<FullscreenModeProps> = ({
               aria-label="Image suivante"
             >
               ›
-            </NavButton>
+            </button>
           </>
         )}
 
-        <ImageContainer onClick={(e) => e.stopPropagation()}>
-          <FullscreenImage
+        <div
+          className={styles.imageContainer}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <img
+            className={styles.fullscreenImage}
             src={images[currentIndex]}
             alt={`${altTextPrefix} ${currentIndex + 1}`}
           />
-        </ImageContainer>
+        </div>
 
         {showCounter && images.length > 1 && (
-          <ImageCounter>
+          <div className={styles.imageCounter}>
             {currentIndex + 1} / {images.length}
-          </ImageCounter>
+          </div>
         )}
-      </FullscreenOverlay>
+      </div>
     </FocusTrapProvider>
   );
 

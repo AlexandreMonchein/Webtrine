@@ -1,21 +1,11 @@
+import classNames from "classnames";
 import _ from "lodash";
 import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
 import { useLoadComponents } from "../../utils/useLoadComponents.hook";
-import {
-  ActionButton,
-  Description,
-  FeatureItem,
-  FeaturesCard,
-  FeaturesGrid,
-  FeatureText,
-  Per,
-  Price,
-  PriceContainer,
-  PricesContainer,
-  Title,
-} from "./allInOne.styled";
+import styles from "./allInOne.module.css";
 
 interface Content {
   imgSrc: string;
@@ -58,41 +48,54 @@ const AllInOne = (datas: AllInOneProps) => {
 
   const components = useLoadComponents(contentItems, {
     renderFn: (Component, data) => (
-      <FeatureItem key={data.index}>
+      <div className={styles.featureItem} key={data.index}>
         <Component size={32} aria-hidden="true" />
-        <FeatureText
+        <p
+          className={styles.featureText}
           id={`feature-text-${data.index}`}
           aria-describedby={`feature-text-${data.index}`}
         >
           {data.text}
-        </FeatureText>
-      </FeatureItem>
+        </p>
+      </div>
     ),
   }) as React.ReactNode[];
 
   return (
-    <PricesContainer>
-      {title ? <Title id="all-in-one-title">{title}</Title> : null}
-      {descriptionTop ? (
-        <Description className="topDesc" aria-labelledby="all-in-one-title">
-          {descriptionTop}
-        </Description>
+    <section className={styles.pricesContainer}>
+      {title ? (
+        <h2 className={styles.title} id="all-in-one-title">
+          {title}
+        </h2>
       ) : null}
-      <FeaturesCard aria-labelledby="all-in-one-title">
-        <FeaturesGrid>{components}</FeaturesGrid>
-      </FeaturesCard>
+      {descriptionTop ? (
+        <p
+          className={classNames(styles.description, styles.topDesc)}
+          aria-labelledby="all-in-one-title"
+        >
+          {descriptionTop}
+        </p>
+      ) : null}
+      <div className={styles.featuresCard} aria-labelledby="all-in-one-title">
+        <div className={styles.featuresGrid}>{components}</div>
+      </div>
       {descriptionBottom && !_.isEmpty(descriptionBottom)
         ? descriptionBottom.map((content) => (
-            <Description key={content.text} aria-labelledby="all-in-one-title">
+            <p
+              className={styles.description}
+              key={content.text}
+              aria-labelledby="all-in-one-title"
+            >
               {content.text}
-            </Description>
+            </p>
           ))
         : null}
-      <PriceContainer>
-        <Price>{price}</Price>
-        {per ? <Per> / {per}</Per> : null}
-      </PriceContainer>
-      <ActionButton
+      <div className={styles.priceContainer}>
+        <p className={styles.price}>{price}</p>
+        {per ? <p className={styles.per}> / {per}</p> : null}
+      </div>
+      <Link
+        className={styles.actionButton}
         to={{ pathname: "/contact" }}
         state={{ plan: { ...datas, title: "All In One" } }}
         aria-label={t("prices.selectPlan")} // Adding an aria-label for the button to improve accessibility
@@ -100,13 +103,13 @@ const AllInOne = (datas: AllInOneProps) => {
         // Make sure the button is focusable by keyboard navigation
       >
         {t("prices.selectPlan")}
-      </ActionButton>
+      </Link>
       {additionalDescription ? (
-        <Description aria-labelledby="all-in-one-title">
+        <p className={styles.description} aria-labelledby="all-in-one-title">
           {additionalDescription}
-        </Description>
+        </p>
       ) : null}
-    </PricesContainer>
+    </section>
   );
 };
 

@@ -1,4 +1,4 @@
-import { ToggleThemeButton } from "./modeTheme.styled";
+import styles from "./modeTheme.module.css";
 
 type ToggleThemeModeProps = {
   toggleTheme?: () => void;
@@ -10,7 +10,11 @@ export const ToggleThemeMode = ({
   theme,
 }: ToggleThemeModeProps) => {
   return (
-    <ToggleThemeButton onClick={toggleTheme}>
+    <button
+      type="button"
+      className={styles.toggleThemeButton}
+      onClick={toggleTheme}
+    >
       <svg
         width="30"
         height="30"
@@ -50,6 +54,6 @@ export const ToggleThemeMode = ({
           A 12 12 0 0 1 23, 5"
         />
       </svg>
-    </ToggleThemeButton>
+    </button>
   );
 };

@@ -1,14 +1,7 @@
 import { useMemo } from "react";
 
 import { useLoadComponents } from "../../utils/useLoadComponents.hook";
-import {
-  ContentGrid,
-  ContentItem,
-  Section,
-  SvgIcon,
-  Text,
-  Title,
-} from "./display.styled";
+import styles from "./display.module.css";
 import { Datas } from "./display.types";
 
 const FeatureSection = (datas: Datas) => {
@@ -24,20 +17,20 @@ const FeatureSection = (datas: Datas) => {
 
   const components = useLoadComponents(contentItems, {
     renderFn: (Component, data) => (
-      <ContentItem key={data.name}>
-        <SvgIcon>
+      <div className={styles.contentItem} key={data.name}>
+        <div className={styles.svgIcon}>
           <Component color="orange" size={64} />
-        </SvgIcon>
-        <Text>{data.text}</Text>
-      </ContentItem>
+        </div>
+        <p className={styles.text}>{data.text}</p>
+      </div>
     ),
   }) as React.ReactNode[];
 
   return (
-    <Section>
-      <Title>{title}</Title>
-      <ContentGrid>{components}</ContentGrid>
-    </Section>
+    <section className={styles.section}>
+      <h2 className={styles.title}>{title}</h2>
+      <div className={styles.contentGrid}>{components}</div>
+    </section>
   );
 };
 

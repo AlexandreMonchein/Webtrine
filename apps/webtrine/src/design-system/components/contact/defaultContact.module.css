@@ -1,0 +1,156 @@
+@import url("../../../custom-media.css");
+
+.contactSection {
+  padding: 20px 40px;
+  margin: 0 auto;
+  text-align: center;
+
+  @media (--bp-min-large) {
+    padding: 40px 120px;
+  }
+
+  @media (--bp-min-wide) {
+    padding: 20px 480px;
+  }
+}
+
+.contactSectionWithZone {
+  padding: 20px 40px;
+  margin: 0 auto;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 100%;
+
+  @media (--bp-min-large) {
+    padding: 40px 120px;
+  }
+
+  @media (--bp-min-wide) {
+    padding: 20px 360px;
+  }
+}
+
+.socialLogos {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  @media (width >= 1240px) {
+    justify-content: start;
+  }
+}
+
+.spacer {
+  margin: 24px 0;
+}
+
+.title {
+  color: var(--theme-color-quaternary);
+  margin-bottom: 10px;
+}
+
+.description {
+  color: var(--theme-color-tertiary);
+  margin-bottom: 40px;
+}
+
+.formContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: left;
+}
+
+.formDisplay {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+
+  @media (width >= 1240px) {
+    flex-direction: row;
+  }
+}
+
+.contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 2;
+}
+
+.logo {
+  max-width: 150px;
+  margin-bottom: 20px;
+  align-self: center;
+}
+
+.clientInfo {
+  padding: 40px 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  p {
+    font-size: var(--text-font-size);
+    color: var(--theme-color-tertiary);
+  }
+
+  @media (width < 1240px) {
+    text-align: center;
+    padding: 0;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: var(--description-font-size);
+  color: var(--theme-color-tertiary);
+}
+
+.hint {
+  font-size: var(--description-font-size);
+  color: var(--theme-color-tertiary);
+  margin-top: 4px;
+}
+
+.input {
+  padding: 10px;
+  font-size: var(--text-font-size);
+  border: 1px solid var(--theme-color-tertiary);
+  border-radius: 5px;
+}
+
+.textarea {
+  padding: 10px;
+  font-size: var(--text-font-size);
+  border: 1px solid var(--theme-color-tertiary);
+  border-radius: 5px;
+  resize: vertical;
+  min-height: 200px;
+}
+
+.button {
+  padding: 10px;
+  font-size: var(--text-font-size);
+  color: var(--theme-color-primary);
+  background-color: var(--theme-color-quaternary);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s;
+
+  &:hover {
+    background-color: var(--theme-color-secondary);
+  }
+}

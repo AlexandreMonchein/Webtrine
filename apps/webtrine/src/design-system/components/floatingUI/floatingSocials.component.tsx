@@ -3,7 +3,7 @@ import { useSelector } from "react-redux";
 
 import { getSocials } from "../../../store/state.selector";
 import { useLoadComponents } from "../../utils/useLoadComponents.hook";
-import { FloatingContainer, SocialLogo } from "./floatingSocials.styled";
+import styles from "./floatingSocials.module.css";
 
 const FloatingSocials: React.FC = () => {
   const socials = useSelector(getSocials);
@@ -20,7 +20,7 @@ const FloatingSocials: React.FC = () => {
 
   const components = useLoadComponents(socialItems, {
     renderFn: (Component, data) => (
-      <SocialLogo key={data.name}>
+      <div className={styles.socialLogo} key={data.name}>
         <a
           aria-label={data.name}
           href={data.link}
@@ -29,7 +29,7 @@ const FloatingSocials: React.FC = () => {
         >
           <Component color="full" />
         </a>
-      </SocialLogo>
+      </div>
     ),
   }) as React.ReactNode[];
 
@@ -38,12 +38,13 @@ const FloatingSocials: React.FC = () => {
   }
 
   return (
-    <FloatingContainer
+    <div
+      className={styles.floatingContainer}
       role="complementary"
       aria-label="Liens vers les réseaux sociaux"
     >
       {components}
-    </FloatingContainer>
+    </div>
   );
 };
 

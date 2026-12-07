@@ -1,7 +1,7 @@
-import { useCalendlyEventListener } from "react-calendly";
+import { PopupButton, useCalendlyEventListener } from "react-calendly";
 import { useTranslation } from "react-i18next";
 
-import { CalendlyButton as CalendlyButtonStyle } from "./calendlyButton.styled";
+import styles from "./calendlyButton.module.css";
 
 const CalendlyButton = ({ url }: { url: string }) => {
   const { t } = useTranslation();
@@ -14,7 +14,8 @@ const CalendlyButton = ({ url }: { url: string }) => {
   });
 
   return (
-    <CalendlyButtonStyle
+    <PopupButton
+      className={styles.calendlyButton}
       url={url}
       rootElement={document.getElementById("root") as HTMLElement}
       text={t("calendly.buttonText")}

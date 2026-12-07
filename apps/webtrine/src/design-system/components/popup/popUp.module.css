@@ -1,0 +1,83 @@
+@import url("../../../custom-media.css");
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.popUpContainer {
+  display: flex;
+  align-items: center;
+  background-color: black;
+  color: white;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  min-width: 300px;
+  max-width: 500px;
+  z-index: 1000;
+  animation:
+    fadeIn 0.3s ease-out,
+    fadeOut 0.3s ease-out 4.7s;
+
+  &.typeSuccess {
+    background-color: green;
+  }
+
+  &.typeWarning {
+    background-color: orange;
+  }
+
+  &.typeError {
+    background-color: red;
+  }
+}
+
+.icon {
+  margin-right: 1rem;
+  font-size: 1.5rem;
+}
+
+.message {
+  flex: 1;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.progressBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 5px;
+  background-color: rgba(255, 255, 255, 0.5);
+  width: calc(var(--progress) * 1%);
+  transition: width 0.1s linear;
+}

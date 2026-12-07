@@ -1,16 +1,8 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 import { getCustomer } from "../../../customer.utils";
-import {
-  ActionCardButton,
-  ButtonsWrapper,
-  Card,
-  CardContent,
-  CardImageWrapper,
-  CardsGrid,
-  Section,
-  SectionTitle,
-} from "./actionCardsList.styled";
+import styles from "./actionCardsList.module.css";
 import { ActionCardsListProps } from "./actionCardsList.types";
 
 const ActionCardsList: React.FC<ActionCardsListProps> = (props) => {
@@ -18,28 +10,34 @@ const ActionCardsList: React.FC<ActionCardsListProps> = (props) => {
   const { title, cards } = props;
 
   return (
-    <Section aria-labelledby="action-cards-list-title">
+    <section
+      className={styles.section}
+      aria-labelledby="action-cards-list-title"
+    >
       {title ? (
-        <SectionTitle id="action-cards-list-title">{title}</SectionTitle>
+        <h2 className={styles.sectionTitle} id="action-cards-list-title">
+          {title}
+        </h2>
       ) : null}
 
-      <CardsGrid>
+      <div className={styles.cardsGrid}>
         {cards.map((card) => (
-          <Card key={card.id}>
-            <CardImageWrapper>
+          <article className={styles.card} key={card.id}>
+            <div className={styles.cardImageWrapper}>
               {card.imageSrc ? (
                 <img
                   src={`${import.meta.env.BASE_URL}assets/${customer}/${card.imageSrc}.webp`}
                   alt={card.title || card.imageSrc}
                 />
               ) : null}
-              <CardContent>
+              <div className={styles.cardContent}>
                 {card.title ? <h3>{card.title}</h3> : null}
-                <ButtonsWrapper>
+                <div className={styles.buttonsWrapper}>
                   {card.description ? <p>{card.description}</p> : null}
                   {card.buttons
                     ? card.buttons.map((btn) => (
-                        <ActionCardButton
+                        <Link
+                          className={styles.actionCardButton}
                           to={{ pathname: btn.route, hash: btn.hash || "" }}
                           state={{ type: btn.type }}
                           key={btn.label}
@@ -47,16 +45,16 @@ const ActionCardsList: React.FC<ActionCardsListProps> = (props) => {
                           type="button"
                         >
                           {btn.label}
-                        </ActionCardButton>
+                        </Link>
                       ))
                     : null}
-                </ButtonsWrapper>
-              </CardContent>
-            </CardImageWrapper>
-          </Card>
+                </div>
+              </div>
+            </div>
+          </article>
         ))}
-      </CardsGrid>
-    </Section>
+      </div>
+    </section>
   );
 };
 

@@ -1,0 +1,50 @@
+@import url("../../../custom-media.css");
+
+.section {
+  padding: 20px 40px;
+
+  @media (--bp-min-large) {
+    padding: 40px 120px;
+  }
+
+  @media (--bp-min-wide) {
+    padding: 40px 480px;
+  }
+}
+
+.title {
+  color: var(--theme-color-hover);
+  text-align: center;
+}
+
+.contentGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+
+  @media (width <= 768px) {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+
+  @media (width <= 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contentItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.svgIcon {
+  margin: 0 auto;
+
+  svg {
+    object-fit: contain;
+  }
+}
+
+.text {
+  color: var(--theme-color-tertiary);
+}

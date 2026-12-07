@@ -1,15 +1,10 @@
+import classNames from "classnames";
 import React, { useCallback, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import { hidePopUp } from "../../../store/state.action";
 import { isPopUpDisplayed } from "../../../store/state.selector";
-import {
-  CloseButton,
-  Icon,
-  Message,
-  PopUpContainer,
-  ProgressBar,
-} from "./popUp.styled";
+import styles from "./popUp.module.css";
 
 // To replace with actual SVG icons
 const icons = {
@@ -57,9 +52,15 @@ const PopUp: React.FC = () => {
   }, [progress, showPopUp, handlePopUpClose]);
 
   return showPopUp ? (
-    <PopUpContainer type={type as PopUpType}>
-      <Icon>{icons[type as PopUpType]}</Icon>
-      <Message>
+    <div
+      className={classNames(styles.popUpContainer, {
+        [styles.typeSuccess]: type === "success",
+        [styles.typeWarning]: type === "warning",
+        [styles.typeError]: type === "error",
+      })}
+    >
+      <div className={styles.icon}>{icons[type as PopUpType]}</div>
+      <div className={styles.message}>
         {message}
         {error && (
           <div>
@@ -74,10 +75,19 @@ const PopUp: React.FC = () => {
             </p>
           </div>
         )}
-      </Message>
-      <CloseButton onClick={handlePopUpClose}>✖️</CloseButton>
-      <ProgressBar progress={progress} />
-    </PopUpContainer>
+      </div>
+      <button
+        type="button"
+        className={styles.closeButton}
+        onClick={handlePopUpClose}
+      >
+        ✖️
+      </button>
+      <div
+        className={styles.progressBar}
+        style={{ "--progress": progress } as React.CSSProperties}
+      />
+    </div>
   ) : null;
 };
 

@@ -1,0 +1,47 @@
+@import url("../../../custom-media.css");
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 60px;
+
+  @media (--bp-min-large) {
+    padding: 120px;
+  }
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mainTitle {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.mainSubtitle {
+  margin: 0;
+}
+
+.content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.contentWrapper {
+  margin-bottom: 15px;
+}
+
+.contentTitle {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.contentText {
+  font-size: 16px;
+}

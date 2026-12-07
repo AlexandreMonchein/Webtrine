@@ -1,3 +1,4 @@
+import classNames from "classnames";
 import React, {
   useCallback,
   useEffect,
@@ -10,30 +11,9 @@ import { useSelector } from "react-redux";
 import { getCustomerProdConfig } from "../../../customer.utils";
 import { getClient } from "../../../store/state.selector";
 import CallToAction from "../../buttons/src/callToAction.component";
-import { Title } from "../cards/cardsList.styled";
-import {
-  AvatarContainer,
-  AvatarFallback,
-  NavigationContainer,
-  PaginationContainer,
-  PaginationDot,
-  Section,
-  Star,
-  TestimonialCard,
-  TestimonialContent,
-} from "./testimonial.styled";
+import baseStyles from "./testimonial.module.css";
 import { Testimonial } from "./testimonial.types";
-import {
-  CardHeader,
-  CTAContainer,
-  PublicationDate,
-  StarsContainer,
-  TestimonialCardsContainer,
-  TestimonialCardsSlide,
-  TestimonialCardsWrapper,
-  UserInfo,
-  UserName,
-} from "./testimonialCards.styled";
+import styles from "./testimonialCards.module.css";
 import type {
   TestimonialCardsItemProps,
   TestimonialCardsProps,
@@ -84,9 +64,15 @@ const TestimonialCardsItem: React.FC<TestimonialCardsItemProps> = ({
 
   const renderStars = () => {
     return Array.from({ length: 5 }, (_, index) => (
-      <Star key={index} $filled={index < rating} aria-hidden="true">
+      <span
+        key={index}
+        className={classNames(baseStyles.star, {
+          [baseStyles.starFilled]: index < rating,
+        })}
+        aria-hidden="true"
+      >
         ★
-      </Star>
+      </span>
     ));
   };
 
@@ -106,9 +92,9 @@ const TestimonialCardsItem: React.FC<TestimonialCardsItemProps> = ({
   };
 
   return (
-    <TestimonialCard>
-      <CardHeader>
-        <AvatarContainer>
+    <article className={baseStyles.testimonialCard}>
+      <div className={styles.cardHeader}>
+        <div className={baseStyles.avatarContainer}>
           {avatar ? (
             <>
               <img
@@ -128,25 +114,33 @@ const TestimonialCardsItem: React.FC<TestimonialCardsItemProps> = ({
                   }
                 }}
               />
-              <AvatarFallback data-fallback style={{ display: "none" }}>
+              <div
+                className={baseStyles.avatarFallback}
+                data-fallback
+                style={{ display: "none" }}
+              >
                 {initials}
-              </AvatarFallback>
+              </div>
             </>
           ) : (
-            <AvatarFallback>{initials}</AvatarFallback>
+            <div className={baseStyles.avatarFallback}>{initials}</div>
           )}
-        </AvatarContainer>
+        </div>
 
-        <UserInfo>
-          <UserName>{name}</UserName>
-          {date && <PublicationDate>{formatDate(date)}</PublicationDate>}
-        </UserInfo>
-      </CardHeader>
+        <div className={styles.userInfo}>
+          <div className={styles.userName}>{name}</div>
+          {date && (
+            <div className={styles.publicationDate}>{formatDate(date)}</div>
+          )}
+        </div>
+      </div>
 
-      <StarsContainer>{renderStars()}</StarsContainer>
+      <div className={styles.starsContainer}>{renderStars()}</div>
 
-      <TestimonialContent>{content}</TestimonialContent>
-    </TestimonialCard>
+      <blockquote className={baseStyles.testimonialContent}>
+        {content}
+      </blockquote>
+    </article>
   );
 };
 
@@ -320,43 +314,57 @@ const TestimonialCards: React.FC<TestimonialCardsProps> = (props) => {
   }
 
   return (
-    <Section onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
-      {title ? <Title>{title}</Title> : null}
-      <TestimonialCardsContainer
+    <section
+      className={baseStyles.section}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+    >
+      {title ? <h2 className={styles.title}>{title}</h2> : null}
+      <div
+        className={styles.testimonialCardsContainer}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
       >
-        <TestimonialCardsWrapper $currentIndex={currentIndex}>
+        <div
+          className={styles.testimonialCardsWrapper}
+          style={{ "--current-index": currentIndex } as React.CSSProperties}
+        >
           {slides.map((slide, slideIndex) => (
-            <TestimonialCardsSlide key={`slide-${slideIndex}`}>
+            <div
+              className={styles.testimonialCardsSlide}
+              key={`slide-${slideIndex}`}
+            >
               {slide.map((testimonial) => (
                 <TestimonialCardsItem
                   key={testimonial.id}
                   testimonial={testimonial}
                 />
               ))}
-            </TestimonialCardsSlide>
+            </div>
           ))}
-        </TestimonialCardsWrapper>
+        </div>
 
         {totalSlides > 1 && (
-          <NavigationContainer>
-            <PaginationContainer>
+          <div className={baseStyles.navigationContainer}>
+            <div className={baseStyles.paginationContainer}>
               {slides.map((_, index) => (
-                <PaginationDot
+                <button
                   key={`dot-${index}`}
-                  $active={index === currentIndex}
+                  className={classNames(baseStyles.paginationDot, {
+                    [baseStyles.paginationDotActive]: index === currentIndex,
+                  })}
                   onClick={() => goToSlide(index)}
                   aria-label={`Aller au slide ${index + 1}`}
+                  type="button"
                 />
               ))}
-            </PaginationContainer>
-          </NavigationContainer>
+            </div>
+          </div>
         )}
-      </TestimonialCardsContainer>
+      </div>
       {reviewButton && (
-        <CTAContainer>
+        <div className={styles.ctaContainer}>
           <CallToAction
             text={reviewButton.text}
             href={reviewButton.url}
@@ -364,9 +372,9 @@ const TestimonialCards: React.FC<TestimonialCardsProps> = (props) => {
             size={reviewButton.size || "medium"}
             shape={reviewButton.shape || "rounded"}
           />
-        </CTAContainer>
+        </div>
       )}
-    </Section>
+    </section>
   );
 };
 

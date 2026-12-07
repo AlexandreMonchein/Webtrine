@@ -1,17 +1,7 @@
 import { useSelector } from "react-redux";
 
 import { getTemplates } from "../../../store/state.selector";
-import {
-  Container,
-  Content,
-  ContentText,
-  ContentTitle,
-  ContentWrapper,
-  Disclaimer,
-  Main,
-  MainSubtitle,
-  MainTitle,
-} from "./legals.styled";
+import styles from "./legals.module.css";
 import type { LegalsDatas, LegalsProps } from "./legals.types";
 
 const Legals = ({ type = null }: LegalsProps) => {
@@ -31,23 +21,25 @@ const Legals = ({ type = null }: LegalsProps) => {
   const { title, subTitle, disclaimer, content } = legalsDatas;
 
   return (
-    <Container>
-      <Main>
-        <MainTitle>{title}</MainTitle>
-        <MainSubtitle>{subTitle}</MainSubtitle>
-        <Disclaimer>{disclaimer}</Disclaimer>
-      </Main>
-      <Content>
+    <section className={styles.container}>
+      <div className={styles.main}>
+        <h1 className={styles.mainTitle}>{title}</h1>
+        <h2 className={styles.mainSubtitle}>{subTitle}</h2>
+        <p className={styles.contentText}>{disclaimer}</p>
+      </div>
+      <div className={styles.content}>
         {content.map(({ title, texts }) => (
-          <ContentWrapper key={title}>
-            <ContentTitle>{title}</ContentTitle>
+          <div className={styles.contentWrapper} key={title}>
+            <h2 className={styles.contentTitle}>{title}</h2>
             {texts.map((text) => (
-              <ContentText key={text}>{text}</ContentText>
+              <p className={styles.contentText} key={text}>
+                {text}
+              </p>
             ))}
-          </ContentWrapper>
+          </div>
         ))}
-      </Content>
-    </Container>
+      </div>
+    </section>
   );
 };
 

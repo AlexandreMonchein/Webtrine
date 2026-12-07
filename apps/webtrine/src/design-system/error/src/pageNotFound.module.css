@@ -1,28 +1,27 @@
-import { Link } from "react-router-dom";
-import styled from "styled-components";
+@import url("../../../custom-media.css");
 
-export const ErrorContainer = styled.div`
+.errorContainer {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   height: 100vh;
   text-align: center;
-`;
+}
 
-export const ErrorGif = styled.img`
+.errorGif {
   width: 300px;
   height: auto;
   margin-bottom: 20px;
-`;
+}
 
-export const ErrorText = styled.h1`
+.errorText {
   font-size: 24px;
   color: #333;
   margin-bottom: 20px;
-`;
+}
 
-export const HomeButton = styled(Link)`
+.homeButton {
   padding: 10px 20px;
   font-size: 16px;
   color: #fff;
@@ -35,4 +34,4 @@ export const HomeButton = styled(Link)`
   &:hover {
     background-color: #0056b3;
   }
-`;
+}

@@ -1,6 +1,7 @@
+import classNames from "classnames";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
-import * as S from "./testimonial.styled";
+import styles from "./testimonial.module.css";
 import type {
   TestimonialCardProps,
   TestimonialComponentProps,
@@ -22,16 +23,22 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({ testimonial }) => {
 
   const renderStars = () => {
     return Array.from({ length: 5 }, (_, index) => (
-      <S.Star key={index} $filled={index < rating} aria-hidden="true">
+      <span
+        key={index}
+        className={classNames(styles.star, {
+          [styles.starFilled]: index < rating,
+        })}
+        aria-hidden="true"
+      >
         ★
-      </S.Star>
+      </span>
     ));
   };
 
   return (
-    <S.TestimonialCard>
-      <S.TestimonialHeader>
-        <S.AvatarContainer>
+    <article className={styles.testimonialCard}>
+      <header className={styles.testimonialHeader}>
+        <div className={styles.avatarContainer}>
           {avatar ? (
             <img
               src={avatar}
@@ -60,27 +67,36 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({ testimonial }) => {
               }}
             />
           ) : (
-            <S.AvatarFallback aria-label={`Initiales de ${name}`}>
+            <div
+              className={styles.avatarFallback}
+              aria-label={`Initiales de ${name}`}
+            >
               {initials}
-            </S.AvatarFallback>
+            </div>
           )}
-        </S.AvatarContainer>
+        </div>
 
-        <S.TestimonialInfo>
-          <S.TestimonialName>{name}</S.TestimonialName>
+        <div className={styles.testimonialInfo}>
+          <h3 className={styles.testimonialName}>{name}</h3>
           {displayPosition && (
-            <S.TestimonialPosition>{displayPosition}</S.TestimonialPosition>
+            <p className={styles.testimonialPosition}>{displayPosition}</p>
           )}
-          <S.StarRating role="img" aria-label={`${rating} étoiles sur 5`}>
+          <div
+            className={styles.starRating}
+            role="img"
+            aria-label={`${rating} étoiles sur 5`}
+          >
             {renderStars()}
-          </S.StarRating>
-        </S.TestimonialInfo>
-      </S.TestimonialHeader>
+          </div>
+        </div>
+      </header>
 
-      <S.TestimonialContent cite={name}>{content}</S.TestimonialContent>
+      <blockquote className={styles.testimonialContent} cite={name}>
+        {content}
+      </blockquote>
 
       {date && (
-        <S.TestimonialFooter>
+        <footer className={styles.testimonialFooter}>
           <time
             dateTime={date}
             aria-label={`Témoignage publié le ${new Date(date).toLocaleDateString("fr-FR")}`}
@@ -91,9 +107,9 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({ testimonial }) => {
               day: "numeric",
             })}
           </time>
-        </S.TestimonialFooter>
+        </footer>
       )}
-    </S.TestimonialCard>
+    </article>
   );
 };
 
@@ -189,16 +205,17 @@ const TestimonialComponent: React.FC<TestimonialComponentProps> = ({
 
   if (!testimonials.length) {
     return (
-      <S.TestimonialContainer className={className}>
+      <div className={classNames(styles.testimonialContainer, className)}>
         <p>Aucun témoignage disponible.</p>
-      </S.TestimonialContainer>
+      </div>
     );
   }
 
   return (
-    <S.TestimonialContainer
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- hover/focus only pause autoplay
+    <div
       ref={containerRef}
-      className={className}
+      className={classNames(styles.testimonialContainer, className)}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onFocus={handleFocus}
@@ -207,38 +224,47 @@ const TestimonialComponent: React.FC<TestimonialComponentProps> = ({
       aria-label="Carrousel de témoignages"
     >
       {/* Screen reader announcements */}
-      <S.AccessibleContent role="status" aria-live="polite" aria-atomic="true">
+      <div
+        className={styles.accessibleContent}
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
         Témoignage {currentIndex + 1} sur {totalItems}
-      </S.AccessibleContent>
+      </div>
 
-      <S.TestimonialWrapper
-        $currentIndex={currentIndex}
-        $totalItems={totalItems}
+      <div
+        className={styles.testimonialWrapper}
+        style={{ "--current-index": currentIndex } as React.CSSProperties}
         role="group"
         aria-label="Témoignages clients"
       >
         {testimonials.map((testimonial, index) => (
-          <S.TestimonialSlide
+          <div
+            className={styles.testimonialSlide}
             key={testimonial.id}
             aria-hidden={index !== currentIndex}
             role="tabpanel"
             aria-labelledby={`testimonial-tab-${index}`}
           >
             <TestimonialCard testimonial={testimonial} />
-          </S.TestimonialSlide>
+          </div>
         ))}
-      </S.TestimonialWrapper>
+      </div>
 
       {/* Pagination Dots */}
       {showPagination && (
-        <S.PaginationContainer
+        <div
+          className={styles.paginationContainer}
           role="tablist"
           aria-label="Sélection de témoignage"
         >
           {testimonials.map((testimonial, index) => (
-            <S.PaginationDot
+            <button
               key={testimonial.id}
-              $active={index === currentIndex}
+              className={classNames(styles.paginationDot, {
+                [styles.paginationDotActive]: index === currentIndex,
+              })}
               onClick={() => goToSlide(index)}
               aria-label={`Aller au témoignage ${index + 1}`}
               role="tab"
@@ -247,20 +273,20 @@ const TestimonialComponent: React.FC<TestimonialComponentProps> = ({
               type="button"
             />
           ))}
-        </S.PaginationContainer>
+        </div>
       )}
 
       {/* Autoplay indicator */}
       {autoplay && canNavigate && (
-        <S.AccessibleContent>
+        <div className={styles.accessibleContent}>
           Carrousel en lecture automatique.
           {isPaused
             ? "En pause."
             : `Changement automatique toutes les ${autoplayDelay / 1000} secondes.`}
           Utilisez les flèches du clavier ou survolez pour contrôler.
-        </S.AccessibleContent>
+        </div>
       )}
-    </S.TestimonialContainer>
+    </div>
   );
 };
 

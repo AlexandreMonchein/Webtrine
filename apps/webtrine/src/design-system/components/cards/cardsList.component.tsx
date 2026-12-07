@@ -1,18 +1,10 @@
+import classNames from "classnames";
 import DOMPurify from "dompurify";
 import React, { useMemo } from "react";
 
 import { getCustomer } from "../../../customer.utils";
 import { useLoadComponents } from "../../utils/useLoadComponents.hook";
-import {
-  Card,
-  CardContainer,
-  CardDescription,
-  CardImage,
-  CardTitle,
-  Description,
-  Section,
-  Title,
-} from "./cardsList.styled";
+import styles from "./cardsList.module.css";
 
 interface CardData {
   title: string;
@@ -56,39 +48,47 @@ const Cards: React.FC<CardsProps> = (props) => {
   >;
 
   return (
-    <Section>
-      {title ? <Title>{title}</Title> : null}
-      {description ? <Description>{description}</Description> : null}
-      <CardContainer
-        $displayInline={!shouldUseStack}
-        $isEvenCount={isEvenCount}
-        $cardCount={content.length}
+    <section className={styles.section}>
+      {title ? <h2 className={styles.title}>{title}</h2> : null}
+      {description ? <p className={styles.description}>{description}</p> : null}
+      <div
+        className={classNames(styles.cardContainer, {
+          [styles.displayInline]: !shouldUseStack,
+        })}
+        style={
+          {
+            // Colonnes max: pair 2 (tablette) / 4 (desktop large), impair 3
+            "--cols-md": Math.min(content.length, isEvenCount ? 2 : 3),
+            "--cols-xl": Math.min(content.length, isEvenCount ? 4 : 3),
+          } as React.CSSProperties
+        }
       >
         {content.map((card) => {
           const IconComponent = card.icon ? iconComponents[card.icon] : null;
           return (
-            <Card key={card.title}>
+            <div className={styles.card} key={card.title}>
               {card.imageSrc && (
-                <CardImage
+                <img
+                  className={styles.cardImage}
                   src={`${import.meta.env.BASE_URL}assets/${customer}/${card.imageSrc}.webp`}
                   alt={card.title}
                 />
               )}
               {IconComponent && <IconComponent size={64} />}
-              <CardTitle>{card.title}</CardTitle>
+              <p className={styles.cardTitle}>{card.title}</p>
               {card.description.map((desc) => (
-                <CardDescription
+                <p
                   dangerouslySetInnerHTML={{
                     __html: DOMPurify.sanitize(desc.text),
                   }}
                   key={desc.text}
                 />
               ))}
-            </Card>
+            </div>
           );
         })}
-      </CardContainer>
-    </Section>
+      </div>
+    </section>
   );
 };
 

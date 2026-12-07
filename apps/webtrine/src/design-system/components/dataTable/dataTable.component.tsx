@@ -1,17 +1,7 @@
+import classNames from "classnames";
 import React, { useId } from "react";
 
-import {
-  Section,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHeader,
-  TableHeaderCell,
-  TableRow,
-  TableSubTitle,
-  TableTitle,
-} from "./dataTable.styled";
+import styles from "./dataTable.module.css";
 
 export interface TableColumn {
   header: string;
@@ -50,75 +40,88 @@ const DataTable = (datas: DataTableProps) => {
   const captionId = `${tableId}-caption`;
 
   return (
-    <Section>
+    <section className={styles.section}>
       {title && (
-        <TableTitle id={hash} centered={centeredTitles}>
+        <h2
+          id={hash}
+          className={classNames(styles.tableTitle, {
+            [styles.tableTitleCentered]: centeredTitles,
+          })}
+        >
           {title}
-        </TableTitle>
+        </h2>
       )}
       {subTitle && (
-        <TableSubTitle centered={centeredTitles}>{subTitle}</TableSubTitle>
+        <p
+          className={classNames(styles.tableSubTitle, {
+            [styles.tableSubTitleCentered]: centeredTitles,
+          })}
+        >
+          {subTitle}
+        </p>
       )}
-      <TableContainer>
-        <Table
+      <div className={styles.tableContainer}>
+        <table
+          className={styles.table}
           id={tableId}
           role="table"
           aria-labelledby={title ? captionId : undefined}
           aria-label={title ? title : "Data table"}
         >
           {title && <caption className="sr-only">{title}</caption>}
-          <TableHeader role="rowgroup">
-            <TableRow role="row">
+          <thead className={styles.tableHeader}>
+            <tr className={styles.tableRow} role="row">
               {columns.map((column, index) => (
-                <TableHeaderCell
+                <th
                   key={column.key}
+                  className={classNames(styles.tableHeaderCell, {
+                    [styles.tableHeaderCellFirst]: index === 0,
+                    [styles.tableHeaderCellLast]: index === columns.length - 1,
+                    [styles.tableHeaderCellCentered]: centerContent,
+                  })}
                   role="columnheader"
                   scope="col"
-                  isFirst={index === 0}
-                  isLast={index === columns.length - 1}
-                  centered={centerContent}
                 >
                   {column.header}
-                </TableHeaderCell>
+                </th>
               ))}
-            </TableRow>
-          </TableHeader>
-          <TableBody role="rowgroup">
+            </tr>
+          </thead>
+          <tbody>
             {data.length === 0 ? (
-              <TableRow role="row">
-                <TableCell
-                  role="cell"
+              <tr className={styles.tableRow} role="row">
+                <td
+                  className={styles.tableCell}
                   colSpan={columns.length}
                   style={{ textAlign: "center", fontStyle: "italic" }}
                 >
                   Aucune donnée disponible
-                </TableCell>
-              </TableRow>
+                </td>
+              </tr>
             ) : (
               data.map((row, rowIndex) => {
                 const rowKey =
                   Object.values(row).join("-") || `row-${rowIndex}`;
                 return (
-                  <TableRow key={rowKey} role="row">
+                  <tr key={rowKey} className={styles.tableRow} role="row">
                     {columns.map((column) => (
-                      <TableCell
+                      <td
                         key={`${rowKey}-${column.key}`}
-                        role="cell"
-                        isFirst={columns.indexOf(column) === 0}
-                        isLast={columns.indexOf(column) === columns.length - 1}
-                        centered={centerContent}
+                        className={classNames(styles.tableCell, {
+                          [styles.tableCellCentered]: centerContent,
+                        })}
                       >
                         {row[column.key]}
-                      </TableCell>
+                      </td>
                     ))}
-                  </TableRow>
+                  </tr>
                 );
               })
             )}
-          </TableBody>
-        </Table>
-      </TableContainer>
-    </Section>
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 };
 

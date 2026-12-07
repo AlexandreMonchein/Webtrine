@@ -1,34 +1,24 @@
-import { Link } from "react-router-dom";
-import styled, { css } from "styled-components";
+@import url("../../../custom-media.css");
 
-import { bp } from "../../../breakpoint";
-import { breakpointNames } from "../../../breakpointDef";
+.section {
+  padding: 20px 40px;
 
-export const Section = styled.section`
-  padding: 40px 120px;
+  @media (--bp-min-large) {
+    padding: 40px 120px;
+  }
 
-  ${bp.max(
-    breakpointNames.medium,
-    css`
-      padding: 20px 40px;
-    `,
-  )}
+  @media (--bp-min-wide) {
+    padding: 40px 480px;
+  }
+}
 
-  ${bp.min(
-    breakpointNames.wide,
-    css`
-      padding: 40px 480px;
-    `,
-  )}
-`;
-
-export const SectionTitle = styled.h2`
+.sectionTitle {
   text-align: center;
   color: var(--theme-color-quaternary);
   margin-bottom: 40px;
-`;
+}
 
-export const CardsGrid = styled.div`
+.cardsGrid {
   display: grid;
   justify-content: center;
   gap: 24px;
@@ -37,23 +27,17 @@ export const CardsGrid = styled.div`
   grid-template-columns: 1fr;
 
   /* Tablette: 2 colonnes */
-  ${bp.min(
-    breakpointNames.medium,
-    css`
-      grid-template-columns: repeat(2, 1fr);
-    `,
-  )}
+  @media (--bp-min-medium) {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
   /* Très grand écran: 4 colonnes si vraiment beaucoup de place */
-  ${bp.min(
-    breakpointNames.wide,
-    css`
-      grid-template-columns: repeat(4, 1fr);
-    `,
-  )}
-`;
+  @media (--bp-min-wide) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
 
-export const Card = styled.article`
+.card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -69,15 +53,12 @@ export const Card = styled.article`
   min-width: 280px;
 
   /* Desktop large: cartes plus compactes pour 4 colonnes */
-  ${bp.min(
-    breakpointNames.xlarge,
-    css`
-      min-width: 300px;
-    `,
-  )}
-`;
+  @media (width >= 1240px) {
+    min-width: 300px;
+  }
+}
 
-export const CardImageWrapper = styled.div`
+.cardImageWrapper {
   width: 100%;
   height: 100%;
   aspect-ratio: 9 / 16;
@@ -91,9 +72,9 @@ export const CardImageWrapper = styled.div`
     object-fit: cover;
     display: block;
   }
-`;
+}
 
-export const CardContent = styled.div`
+.cardContent {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -102,10 +83,7 @@ export const CardContent = styled.div`
   background-color: rgba(0, 0, 0, 0.4);
   color: var(--theme-color-primary);
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
 
   h3 {
     font-size: var(--text-font-size);
@@ -116,16 +94,16 @@ export const CardContent = styled.div`
     font-size: var(--description-font-size);
     margin-bottom: 16px;
   }
-`;
+}
 
-export const ButtonsWrapper = styled.div`
+.buttonsWrapper {
   display: flex;
   flex-direction: column;
   gap: 8px;
   margin-top: auto;
-`;
+}
 
-export const ActionCardButton = styled(Link)`
+.actionCardButton {
   background-color: var(--theme-color-secondary);
   color: var(--theme-color-primary);
   font-size: var(--description-font-size);
@@ -144,4 +122,4 @@ export const ActionCardButton = styled(Link)`
     background-color: var(--theme-color-hover);
     outline: none;
   }
-`;
+}

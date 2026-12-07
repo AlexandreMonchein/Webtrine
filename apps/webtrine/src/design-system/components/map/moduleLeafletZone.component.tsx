@@ -11,9 +11,9 @@ import {
 import * as L from "leaflet";
 import { GestureHandling } from "leaflet-gesture-handling";
 import { ReactElement, useEffect, useMemo, useRef, useState } from "react";
-import { GeoJSON, TileLayer, useMap } from "react-leaflet";
+import { GeoJSON, MapContainer, TileLayer, useMap } from "react-leaflet";
 
-import { ZoneContainer } from "./leafletMap.styled";
+import styles from "./leafletMap.module.css";
 
 // Initialiser GestureHandling avec Leaflet
 if (typeof window !== "undefined" && L) {
@@ -2348,7 +2348,12 @@ export const MapLeafletZone = (): ReactElement => {
   };
 
   return (
-    <ZoneContainer center={[45.5, 4.5]} zoom={10} scrollWheelZoom={true}>
+    <MapContainer
+      className={styles.zoneContainer}
+      center={[45.5, 4.5]}
+      zoom={10}
+      scrollWheelZoom={true}
+    >
       <TileLayer
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution="© OpenStreetMap"
@@ -2369,6 +2374,6 @@ export const MapLeafletZone = (): ReactElement => {
 
       <FitBoundsToPolyline positions={polylinePositions} />
       {init && <GestureHandlingSetter onInitialized={handleInitialized} />}
-    </ZoneContainer>
+    </MapContainer>
   );
 };

@@ -1,17 +1,7 @@
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
-import {
-  ActionButton,
-  CardPrice,
-  CardTitle,
-  FeatureItem,
-  FeaturesList,
-  PriceCard,
-  PriceCardsContainer,
-  PricesContainer,
-  SubTitle,
-  Title,
-} from "./multiplePrices.styled";
+import styles from "./multiplePrices.module.css";
 
 interface Plan {
   title: string;
@@ -31,26 +21,32 @@ const MultiplePrices = (datas: MultiplePricesProps) => {
   const { title, subtitle, plans } = datas;
 
   return (
-    <PricesContainer>
-      <Title>{title}</Title>
-      <SubTitle>{subtitle}</SubTitle>
-      <PriceCardsContainer>
+    <section className={styles.pricesContainer}>
+      <h2 className={styles.title}>{title}</h2>
+      <p>{subtitle}</p>
+      <div className={styles.priceCardsContainer}>
         {plans.map((plan) => (
-          <PriceCard key={plan.title}>
-            <CardTitle>{plan.title}</CardTitle>
-            <CardPrice>{plan.price}</CardPrice>
-            <FeaturesList>
+          <div className={styles.priceCard} key={plan.title}>
+            <h3 className={styles.cardTitle}>{plan.title}</h3>
+            <p className={styles.cardPrice}>{plan.price}</p>
+            <ul className={styles.featuresList}>
               {plan.features.map((feature) => (
-                <FeatureItem key={feature}>{feature}</FeatureItem>
+                <li className={styles.featureItem} key={feature}>
+                  {feature}
+                </li>
               ))}
-            </FeaturesList>
-            <ActionButton to={{ pathname: "/contact" }} state={{ plan }}>
+            </ul>
+            <Link
+              className={styles.actionButton}
+              to={{ pathname: "/contact" }}
+              state={{ plan }}
+            >
               {t("prices.selectPlan")}
-            </ActionButton>
-          </PriceCard>
+            </Link>
+          </div>
         ))}
-      </PriceCardsContainer>
-    </PricesContainer>
+      </div>
+    </section>
   );
 };
 

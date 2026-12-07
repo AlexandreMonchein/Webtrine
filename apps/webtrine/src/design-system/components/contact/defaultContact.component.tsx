@@ -8,23 +8,7 @@ import { getClient } from "../../../store/state.selector";
 import type { ClientContact } from "../../../types/config.types";
 import { MapLeaflet } from "../map/moduleLeafletMap.component";
 import PopUp from "../popup/popUp.component";
-import {
-  Button,
-  ClientInfo,
-  ContactForm,
-  ContactSection,
-  Content,
-  Description,
-  Field,
-  FormContainer,
-  FormDisplay,
-  Hint,
-  Input,
-  Label,
-  Spacer,
-  Textarea,
-  Title,
-} from "./defaultContact.styled";
+import styles from "./defaultContact.module.css";
 import type { DefaultContactProps } from "./defaultContact.types";
 
 const DefaultContact = ({ datas }: DefaultContactProps) => {
@@ -104,20 +88,20 @@ const DefaultContact = ({ datas }: DefaultContactProps) => {
   const subTitle = t("contact.description");
 
   return (
-    <ContactSection>
+    <section className={styles.contactSection}>
       <PopUp />
       {map ? (
         <>
           <MapLeaflet {...map.datas} />
-          <Spacer />
+          <hr className={styles.spacer} />
         </>
       ) : null}
-      <Content>
-        {title ? <Title>{title}</Title> : null}
-        {subTitle ? <Description>{subTitle}</Description> : null}
-        <FormContainer onSubmit={handleSubmit}>
-          <FormDisplay>
-            <ClientInfo>
+      <div>
+        {title ? <h2 className={styles.title}>{title}</h2> : null}
+        {subTitle ? <p className={styles.description}>{subTitle}</p> : null}
+        <form className={styles.formContainer} onSubmit={handleSubmit}>
+          <div className={styles.formDisplay}>
+            <div className={styles.clientInfo}>
               <h2>{t("contact.infoTitle")}</h2>
               <p>
                 <strong>{t("contact.phone")}:</strong> {phone}
@@ -125,15 +109,18 @@ const DefaultContact = ({ datas }: DefaultContactProps) => {
               <p>
                 <strong>{t("contact.email")}:</strong> {email}
               </p>
-            </ClientInfo>
+            </div>
             <hr />
-            <ContactForm>
-              <Field>
-                <Label htmlFor="name">
+            <div className={styles.contactForm}>
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="name">
                   {t("contact.name")} <span>{t("contact.required")}</span>
-                </Label>
-                <Hint id="hint-name">{t("contact.nameHint")}</Hint>
-                <Input
+                </label>
+                <div className={styles.hint} id="hint-name">
+                  {t("contact.nameHint")}
+                </div>
+                <input
+                  className={styles.input}
                   type="text"
                   id="name"
                   name="name"
@@ -141,13 +128,16 @@ const DefaultContact = ({ datas }: DefaultContactProps) => {
                   required
                   aria-describedby="hint-name"
                 />
-              </Field>
-              <Field>
-                <Label htmlFor="email">
+              </div>
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="email">
                   {t("contact.email")} <span>{t("contact.required")}</span>
-                </Label>
-                <Hint id="hint-email">{t("contact.emailHint")}</Hint>
-                <Input
+                </label>
+                <div className={styles.hint} id="hint-email">
+                  {t("contact.emailHint")}
+                </div>
+                <input
+                  className={styles.input}
                   type="email"
                   id="email"
                   name="email"
@@ -156,13 +146,16 @@ const DefaultContact = ({ datas }: DefaultContactProps) => {
                   required
                   aria-describedby="hint-email"
                 />
-              </Field>
-              <Field>
-                <Label htmlFor="phone">
+              </div>
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="phone">
                   {t("contact.phone")} <span>{t("contact.required")}</span>
-                </Label>
-                <Hint id="hint-phone">{t("contact.phoneHint")}</Hint>
-                <Input
+                </label>
+                <div className={styles.hint} id="hint-phone">
+                  {t("contact.phoneHint")}
+                </div>
+                <input
+                  className={styles.input}
                   type="tel"
                   id="phone"
                   name="phone"
@@ -171,40 +164,52 @@ const DefaultContact = ({ datas }: DefaultContactProps) => {
                   required
                   aria-describedby="hint-phone"
                 />
-              </Field>
-              <Field>
-                <Label htmlFor="company">{t("contact.company")}</Label>
-                <Hint id="hint-company">{t("contact.companyHint")}</Hint>
-                <Input
+              </div>
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="company">
+                  {t("contact.company")}
+                </label>
+                <div className={styles.hint} id="hint-company">
+                  {t("contact.companyHint")}
+                </div>
+                <input
+                  className={styles.input}
                   type="text"
                   id="company"
                   name="company"
                   placeholder={t("contact.companyPlaceholder")}
                   aria-describedby="hint-company"
                 />
-              </Field>
-              <Field>
-                <Label htmlFor="content">
+              </div>
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="content">
                   {t("contact.content")} <span>{t("contact.required")}</span>
-                </Label>
-                <Hint id="hint-content">{t("contact.contentHint")}</Hint>
-                <Textarea
+                </label>
+                <div className={styles.hint} id="hint-content">
+                  {t("contact.contentHint")}
+                </div>
+                <textarea
+                  className={styles.textarea}
                   id="content"
                   name="content"
                   placeholder={t("contact.contentPlaceholder")}
                   required
                   aria-describedby="hint-content"
                 />
-              </Field>
+              </div>
 
-              <Button type="submit" disabled={isSubmitting}>
+              <button
+                className={styles.button}
+                type="submit"
+                disabled={isSubmitting}
+              >
                 {isSubmitting ? t("contact.sending") : t("contact.send")}
-              </Button>
-            </ContactForm>
-          </FormDisplay>
-        </FormContainer>
-      </Content>
-    </ContactSection>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
   );
 };
 

@@ -1,19 +1,9 @@
+import classNames from "classnames";
 import { useEffect, useRef, useState } from "react";
 
 import { getCustomer } from "../../../customer.utils";
 import { useLoadComponent } from "../../utils/useLoadComponents.hook";
-import {
-  ConsultButton,
-  Container,
-  ImageItem,
-  ImageList,
-  ImageWrapper,
-  Overlay,
-  ScrollButton,
-  Section,
-  SubTitle,
-  Title,
-} from "./imageList.styled";
+import styles from "./imageList.module.css";
 import type { ImageListProps } from "./imageList.types";
 
 const List = ({
@@ -62,38 +52,54 @@ const List = ({
   }
 
   return (
-    <Section data-testid={dataTestid}>
-      {title ? <Title>{title}</Title> : null}
-      {subtitle ? <SubTitle>{subtitle}</SubTitle> : null}
-      <Container>
+    <section className={styles.section} data-testid={dataTestid}>
+      {title ? <h2 className={styles.title}>{title}</h2> : null}
+      {subtitle ? <p className={styles.subTitle}>{subtitle}</p> : null}
+      <div className={styles.container}>
         {showButtons && ChevronLeft && (
-          <ScrollButton onClick={() => scroll("left")}>
+          <button
+            type="button"
+            className={styles.scrollButton}
+            onClick={() => scroll("left")}
+          >
             <ChevronLeft size={40} />
-          </ScrollButton>
+          </button>
         )}
-        <ImageList ref={scrollContainerRef} $imagecount={images.length}>
+        <div
+          ref={scrollContainerRef}
+          className={classNames(styles.imageList, {
+            [styles.fewImages]: images.length < 5,
+          })}
+        >
           {images.map((image, index) => (
-            <ImageWrapper key={`${image.src}-${index}`}>
-              <ImageItem
+            <div className={styles.imageWrapper} key={`${image.src}-${index}`}>
+              <img
+                className={styles.imageItem}
                 src={`${import.meta.env.BASE_URL}assets/${customer}/clients/${image.src}.webp`}
                 alt={image.alt}
                 tabIndex={-1}
               />
-              <Overlay>
+              <div className={styles.overlay}>
                 <a tabIndex={-1} key={image.src} href={image.link}>
-                  <ConsultButton>Consulter</ConsultButton>
+                  <button type="button" className={styles.consultButton}>
+                    Consulter
+                  </button>
                 </a>
-              </Overlay>
-            </ImageWrapper>
+              </div>
+            </div>
           ))}
-        </ImageList>
+        </div>
         {showButtons && ChevronRight && (
-          <ScrollButton onClick={() => scroll("right")}>
+          <button
+            type="button"
+            className={styles.scrollButton}
+            onClick={() => scroll("right")}
+          >
             <ChevronRight size={40} />
-          </ScrollButton>
+          </button>
         )}
-      </Container>
-    </Section>
+      </div>
+    </section>
   );
 };
 

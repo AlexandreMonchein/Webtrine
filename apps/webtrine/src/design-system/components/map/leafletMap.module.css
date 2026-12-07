@@ -1,0 +1,88 @@
+@import url("../../../custom-media.css");
+
+.section {
+  box-sizing: border-box;
+  color: var(--theme-color-tertiary);
+  position: relative;
+  z-index: var(--z-index-text);
+}
+
+.bigTitle {
+  color: var(--theme-color-hover);
+
+  @media (--bp-max-medium) {
+    display: none;
+  }
+}
+
+.container {
+  display: flex;
+  gap: 32px;
+  height: 70vh;
+
+  @media (--bp-max-medium) {
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+  }
+}
+
+.list {
+  width: 50%;
+  display: flex;
+  align-content: center;
+  flex-wrap: wrap;
+
+  @media (--bp-max-medium) {
+    display: flex;
+    width: auto;
+    flex-flow: row nowrap;
+  }
+
+  @media (--bp-max-small) {
+    flex-direction: column;
+  }
+}
+
+.listSection {
+  /* height: 50%; */
+  width: 100%;
+
+  @media (--bp-min-large) {
+    align-content: center;
+  }
+}
+
+.title {
+  color: var(--theme-color-hover);
+  text-align: center;
+}
+
+.listItemText {
+  text-align: center;
+  margin: 0;
+}
+
+.listContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mapContainer {
+  width: 100%;
+  height: 100%;
+}
+
+.zoneContainer {
+  height: 40vh;
+
+  @media (--bp-min-wide) {
+    height: 35vh;
+  }
+}
+
+.privateZoneContainer {
+  height: 80vh;
+}

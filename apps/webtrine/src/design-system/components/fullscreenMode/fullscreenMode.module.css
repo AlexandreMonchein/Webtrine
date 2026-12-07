@@ -1,6 +1,6 @@
-import styled from "styled-components";
+@import url("../../../custom-media.css");
 
-export const FullscreenOverlay = styled.div`
+.fullscreenOverlay {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.95);
@@ -8,15 +8,15 @@ export const FullscreenOverlay = styled.div`
   justify-content: center;
   align-items: center;
   z-index: 2000;
-`;
+}
 
-export const FullscreenImage = styled.img`
+.fullscreenImage {
   max-width: 80%;
   max-height: 80%;
   border-radius: 12px;
-`;
+}
 
-export const CloseButton = styled.button`
+.closeButton {
   position: absolute;
   top: 20px;
   right: 30px;
@@ -30,12 +30,11 @@ export const CloseButton = styled.button`
   &:hover {
     opacity: 0.7;
   }
-`;
+}
 
-export const NavButton = styled.button<{ $left?: boolean }>`
+.navButton {
   position: absolute;
   top: 50%;
-  ${({ $left }) => ($left ? "left: 30px;" : "right: 30px;")}
   transform: translateY(-50%);
   font-size: 3rem;
   width: 56px;
@@ -53,24 +52,39 @@ export const NavButton = styled.button<{ $left?: boolean }>`
     opacity: 0.7;
   }
 
-  @media (max-width: 768px) {
+  &.navButtonLeft {
+    left: 30px;
+  }
+
+  &.navButtonRight {
+    right: 30px;
+  }
+
+  @media (width <= 768px) {
     font-size: 2.5rem;
     width: 48px;
     height: 48px;
-    ${({ $left }) => ($left ? "left: 8px;" : "right: 8px;")}
-  }
-`;
 
-export const ImageContainer = styled.div`
+    &.navButtonLeft {
+      left: 8px;
+    }
+
+    &.navButtonRight {
+      right: 8px;
+    }
+  }
+}
+
+.imageContainer {
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
   width: 100%;
   height: 100%;
-`;
+}
 
-export const ImageCounter = styled.div`
+.imageCounter {
   position: absolute;
   bottom: 20px;
   left: 50%;
@@ -81,4 +95,4 @@ export const ImageCounter = styled.div`
   border-radius: 20px;
   font-size: 0.9rem;
   z-index: 2001;
-`;
+}

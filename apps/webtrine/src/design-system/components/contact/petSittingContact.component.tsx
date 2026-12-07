@@ -11,24 +11,7 @@ import type { ClientContact } from "../../../types/config.types";
 import { useLoadComponents } from "../../utils/useLoadComponents.hook";
 import { MapLeafletZone } from "../map/moduleLeafletZone.component";
 import PopUp from "../popup/popUp.component";
-import {
-  Button,
-  ClientInfo,
-  ContactForm,
-  ContactSectionWithZone,
-  Content,
-  Description,
-  Field,
-  FormContainer,
-  FormDisplay,
-  Hint,
-  Input,
-  Label,
-  Logo,
-  SocialLogos,
-  Textarea,
-  Title,
-} from "./defaultContact.styled";
+import styles from "./defaultContact.module.css";
 
 // Convert YYYY-MM-DD to DD-MM-YYYY for email
 const formatDateForEmail = (isoDate: string): string => {
@@ -171,21 +154,23 @@ const PetSittingContact = () => {
   const subTitle = t("contact.description");
 
   return (
-    <ContactSectionWithZone>
+    <section className={styles.contactSectionWithZone}>
       <PopUp />
-      <Content>
-        {title ? <Title>{title}</Title> : null}
+      <div>
+        {title ? <h2 className={styles.title}>{title}</h2> : null}
         {subTitle ? (
-          <Description
+          <p
+            className={styles.description}
             dangerouslySetInnerHTML={{
               __html: DOMPurify.sanitize(subTitle),
             }}
           />
         ) : null}
-        <FormContainer onSubmit={handleSubmit}>
-          <FormDisplay>
-            <ClientInfo>
-              <Logo
+        <form className={styles.formContainer} onSubmit={handleSubmit}>
+          <div className={styles.formDisplay}>
+            <div className={styles.clientInfo}>
+              <img
+                className={styles.logo}
                 src={`${import.meta.env.BASE_URL}assets/${customer}/icons/${logo}.webp`}
                 alt={`logo entreprise ${logo}`}
               />
@@ -202,21 +187,24 @@ const PetSittingContact = () => {
                   <p>
                     <strong>{t("contact.socials")}:</strong>
                   </p>
-                  <SocialLogos>{components}</SocialLogos>
+                  <div className={styles.socialLogos}>{components}</div>
                 </div>
               ) : null}
 
               <MapLeafletZone />
-            </ClientInfo>
+            </div>
             <hr />
-            <ContactForm>
-              <Field>
-                <Label htmlFor="firstName">
+            <div className={styles.contactForm}>
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="firstName">
                   {t("contact.firstName")}{" "}
                   <span aria-label={t("contact.requiredAriaLabel")}>*</span>
-                </Label>
-                <Hint id="hint-firstName">{t("contact.firstNameHint")}</Hint>
-                <Input
+                </label>
+                <div className={styles.hint} id="hint-firstName">
+                  {t("contact.firstNameHint")}
+                </div>
+                <input
+                  className={styles.input}
                   type="text"
                   id="firstName"
                   name="firstName"
@@ -226,15 +214,18 @@ const PetSittingContact = () => {
                   aria-describedby="hint-firstName"
                   aria-label={t("contact.firstNameAriaLabel")}
                 />
-              </Field>
+              </div>
 
-              <Field>
-                <Label htmlFor="lastName">
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="lastName">
                   {t("contact.lastName")}{" "}
                   <span aria-label={t("contact.requiredAriaLabel")}>*</span>
-                </Label>
-                <Hint id="hint-lastName">{t("contact.lastNameHint")}</Hint>
-                <Input
+                </label>
+                <div className={styles.hint} id="hint-lastName">
+                  {t("contact.lastNameHint")}
+                </div>
+                <input
+                  className={styles.input}
                   type="text"
                   id="lastName"
                   name="lastName"
@@ -244,15 +235,18 @@ const PetSittingContact = () => {
                   aria-describedby="hint-lastName"
                   aria-label={t("contact.lastNameAriaLabel")}
                 />
-              </Field>
+              </div>
 
-              <Field>
-                <Label htmlFor="email">
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="email">
                   {t("contact.emailLabel")}{" "}
                   <span aria-label={t("contact.requiredAriaLabel")}>*</span>
-                </Label>
-                <Hint id="hint-email">{t("contact.emailHintFormat")}</Hint>
-                <Input
+                </label>
+                <div className={styles.hint} id="hint-email">
+                  {t("contact.emailHintFormat")}
+                </div>
+                <input
+                  className={styles.input}
                   type="email"
                   id="email"
                   name="email"
@@ -263,15 +257,18 @@ const PetSittingContact = () => {
                   aria-describedby="hint-email"
                   aria-label={t("contact.emailAriaLabel")}
                 />
-              </Field>
+              </div>
 
-              <Field>
-                <Label htmlFor="phone">
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="phone">
                   {t("contact.phoneLabel")}{" "}
                   <span aria-label={t("contact.requiredAriaLabel")}>*</span>
-                </Label>
-                <Hint id="hint-phone">{t("contact.phoneHintFormat")}</Hint>
-                <Input
+                </label>
+                <div className={styles.hint} id="hint-phone">
+                  {t("contact.phoneHintFormat")}
+                </div>
+                <input
+                  className={styles.input}
                   type="tel"
                   id="phone"
                   name="phone"
@@ -282,15 +279,18 @@ const PetSittingContact = () => {
                   aria-describedby="hint-phone"
                   aria-label={t("contact.phoneAriaLabel")}
                 />
-              </Field>
+              </div>
 
-              <Field>
-                <Label htmlFor="address">
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="address">
                   {t("contact.address")}{" "}
                   <span aria-label={t("contact.requiredAriaLabel")}>*</span>
-                </Label>
-                <Hint id="hint-address">{t("contact.addressHint")}</Hint>
-                <Input
+                </label>
+                <div className={styles.hint} id="hint-address">
+                  {t("contact.addressHint")}
+                </div>
+                <input
+                  className={styles.input}
                   type="text"
                   id="address"
                   name="address"
@@ -300,15 +300,18 @@ const PetSittingContact = () => {
                   aria-describedby="hint-address"
                   aria-label={t("contact.addressAriaLabel")}
                 />
-              </Field>
+              </div>
 
-              <Field>
-                <Label htmlFor="cp">
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="cp">
                   {t("contact.cp")}{" "}
                   <span aria-label={t("contact.requiredAriaLabel")}>*</span>
-                </Label>
-                <Hint id="hint-cp">{t("contact.cpHint")}</Hint>
-                <Input
+                </label>
+                <div className={styles.hint} id="hint-cp">
+                  {t("contact.cpHint")}
+                </div>
+                <input
+                  className={styles.input}
                   type="text"
                   id="cp"
                   name="cp"
@@ -321,15 +324,18 @@ const PetSittingContact = () => {
                   aria-describedby="hint-cp"
                   aria-label={t("contact.cpAriaLabel")}
                 />
-              </Field>
+              </div>
 
-              <Field>
-                <Label htmlFor="city">
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="city">
                   {t("contact.city")}{" "}
                   <span aria-label={t("contact.requiredAriaLabel")}>*</span>
-                </Label>
-                <Hint id="hint-city">{t("contact.cityHint")}</Hint>
-                <Input
+                </label>
+                <div className={styles.hint} id="hint-city">
+                  {t("contact.cityHint")}
+                </div>
+                <input
+                  className={styles.input}
                   type="text"
                   id="city"
                   name="city"
@@ -339,17 +345,18 @@ const PetSittingContact = () => {
                   aria-describedby="hint-city"
                   aria-label={t("contact.cityAriaLabel")}
                 />
-              </Field>
+              </div>
 
-              <Field>
-                <Label htmlFor="firstVisitDate">
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="firstVisitDate">
                   {t("contact.firstVisitDate")}{" "}
                   <span aria-label={t("contact.requiredAriaLabel")}>*</span>
-                </Label>
-                <Hint id="hint-firstVisitDate">
+                </label>
+                <div className={styles.hint} id="hint-firstVisitDate">
                   {t("contact.firstVisitDateHint")}
-                </Hint>
-                <Input
+                </div>
+                <input
+                  className={styles.input}
                   type="date"
                   id="firstVisitDate"
                   name="firstVisitDate"
@@ -361,18 +368,19 @@ const PetSittingContact = () => {
                   value={firstVisitDate}
                   onChange={(e) => setFirstVisitDate(e.target.value)}
                 />
-              </Field>
+              </div>
 
               <div>
-                <Field>
-                  <Label htmlFor="lastVisitDate">
+                <div className={styles.field}>
+                  <label className={styles.label} htmlFor="lastVisitDate">
                     {t("contact.lastVisitDate")}{" "}
                     <span aria-label={t("contact.requiredAriaLabel")}>*</span>
-                  </Label>
-                  <Hint id="hint-lastVisitDate">
+                  </label>
+                  <div className={styles.hint} id="hint-lastVisitDate">
                     {t("contact.lastVisitDateHint")}
-                  </Hint>
-                  <Input
+                  </div>
+                  <input
+                    className={styles.input}
                     type="date"
                     id="lastVisitDate"
                     name="lastVisitDate"
@@ -384,17 +392,18 @@ const PetSittingContact = () => {
                     aria-describedby="hint-lastVisitDate"
                     aria-label={t("contact.lastVisitDateAriaLabel")}
                   />
-                </Field>
+                </div>
 
-                <Field>
-                  <Label htmlFor="preVisitDateTime">
+                <div className={styles.field}>
+                  <label className={styles.label} htmlFor="preVisitDateTime">
                     {t("contact.preVisitDateTime")}{" "}
                     <span aria-label={t("contact.requiredAriaLabel")}>*</span>
-                  </Label>
-                  <Hint id="hint-preVisitDateTime">
+                  </label>
+                  <div className={styles.hint} id="hint-preVisitDateTime">
                     {t("contact.preVisitDateTimeHint")}
-                  </Hint>
-                  <Input
+                  </div>
+                  <input
+                    className={styles.input}
                     type="date"
                     id="preVisitDateTime"
                     name="preVisitDateTime"
@@ -407,17 +416,19 @@ const PetSittingContact = () => {
                     aria-describedby="hint-preVisitDateTime"
                     aria-label={t("contact.preVisitDateTimeAriaLabel")}
                   />
-                </Field>
+                </div>
               </div>
 
-              <Field>
-                <Label htmlFor="howKnown">
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="howKnown">
                   {t("contact.howKnown")}{" "}
                   <span aria-label={t("contact.requiredAriaLabel")}>*</span>
-                </Label>
-                <Hint id="hint-howKnown">{t("contact.howKnownHint")}</Hint>
-                <Input
-                  as="select"
+                </label>
+                <div className={styles.hint} id="hint-howKnown">
+                  {t("contact.howKnownHint")}
+                </div>
+                <select
+                  className={styles.input}
                   id="howKnown"
                   name="howKnown"
                   required
@@ -437,19 +448,19 @@ const PetSittingContact = () => {
                   </option>
                   <option value="flyer">{t("contact.howKnownFlyer")}</option>
                   <option value="autre">{t("contact.howKnownOther")}</option>
-                </Input>
-              </Field>
+                </select>
+              </div>
 
-              <Field>
-                <Label htmlFor="visitFrequency">
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="visitFrequency">
                   {t("contact.visitFrequency")}{" "}
                   <span aria-label={t("contact.requiredAriaLabel")}>*</span>
-                </Label>
-                <Hint id="hint-visitFrequency">
+                </label>
+                <div className={styles.hint} id="hint-visitFrequency">
                   {t("contact.visitFrequencyHint")}
-                </Hint>
-                <Input
-                  as="select"
+                </div>
+                <select
+                  className={styles.input}
                   id="visitFrequency"
                   name="visitFrequency"
                   required
@@ -464,17 +475,19 @@ const PetSittingContact = () => {
                   <option value="2-par-jour">
                     {t("contact.visitFrequency2PerDay")}
                   </option>
-                </Input>
-              </Field>
+                </select>
+              </div>
 
-              <Field>
-                <Label htmlFor="petType">
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="petType">
                   {t("contact.petType")}{" "}
                   <span aria-label={t("contact.requiredAriaLabel")}>*</span>
-                </Label>
-                <Hint id="hint-petType">{t("contact.petTypeHint")}</Hint>
-                <Input
-                  as="select"
+                </label>
+                <div className={styles.hint} id="hint-petType">
+                  {t("contact.petTypeHint")}
+                </div>
+                <select
+                  className={styles.input}
                   id="petType"
                   name="petType"
                   required
@@ -489,35 +502,41 @@ const PetSittingContact = () => {
                   <option value="plusieurs">
                     {t("contact.petTypeMultiple")}
                   </option>
-                </Input>
-              </Field>
+                </select>
+              </div>
 
-              <Field>
-                <Label htmlFor="additionalInfo">
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="additionalInfo">
                   {t("contact.additionalInfo")}
-                </Label>
-                <Hint id="hint-additionalInfo">
+                </label>
+                <div className={styles.hint} id="hint-additionalInfo">
                   {t("contact.additionalInfoHint")}
-                </Hint>
-                <Textarea
+                </div>
+                <textarea
+                  className={styles.textarea}
                   id="additionalInfo"
                   name="additionalInfo"
                   placeholder={t("contact.additionalInfoPlaceholder")}
                   aria-describedby="hint-additionalInfo"
                   aria-label={t("contact.additionalInfoAriaLabel")}
                 />
-              </Field>
+              </div>
 
-              <Button type="submit" disabled={isSubmitting} aria-live="polite">
+              <button
+                className={styles.button}
+                type="submit"
+                disabled={isSubmitting}
+                aria-live="polite"
+              >
                 {isSubmitting
                   ? t("contact.submitting")
                   : t("contact.submitButton")}
-              </Button>
-            </ContactForm>
-          </FormDisplay>
-        </FormContainer>
-      </Content>
-    </ContactSectionWithZone>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
   );
 };
 
