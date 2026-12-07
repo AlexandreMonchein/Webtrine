@@ -28,6 +28,8 @@ export interface BannerFeatures {
   medium?: boolean;
   mask?: boolean;
   logoAsTitle?: boolean;
+  /** Text and buttons side by side (from 1024px) instead of buttons below the text */
+  splitContact?: boolean;
 }
 
 export interface BannerDatas {

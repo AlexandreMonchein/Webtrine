@@ -203,7 +203,8 @@
               "type": "banner",
               "features": {
                 "multi": false,
-                "medium": true
+                "medium": true,
+                "splitContact": true
               },
               "title": "Contactez-nous pour plus de renseignement",
               "subTitle": "Ouvert du Lundi au Vendredi de 8h à 18h",
@@ -212,7 +213,7 @@
                   "name": "accueil_banner_2"
                 }
               ],
-              "textPosition": "center-left",
+              "textPosition": "center",
               "contact": [
                 {
                   "type": "redirect",
@@ -313,7 +314,8 @@
             "banner-2": {
               "type": "banner",
               "features": {
-                "medium": true
+                "medium": true,
+                "splitContact": true
               },
               "title": "Contactez-nous pour plus de renseignement ",
               "subTitle": null,
@@ -411,7 +413,8 @@
             "banner-2": {
               "type": "banner",
               "features": {
-                "medium": true
+                "medium": true,
+                "splitContact": true
               },
               "title": "Contactez-nous pour plus de renseignement ",
               "subTitle": null,
@@ -549,7 +552,8 @@
             "banner-2": {
               "type": "banner",
               "features": {
-                "medium": true
+                "medium": true,
+                "splitContact": true
               },
               "title": "Contactez-nous pour plus de renseignement ",
               "subTitle": null,

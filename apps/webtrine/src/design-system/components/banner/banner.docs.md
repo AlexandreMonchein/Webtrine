@@ -10,7 +10,8 @@ Composant de bannière hero avec image(s) de fond et texte positionnable. Suppor
 - 📍 **Positionnement flexible** : 9 positions pour le texte (top-left, center, bottom-right, etc.)
 - 🎨 **Hauteur variable** : Mode `medium` pour bannières moins hautes
 - 🎭 **Masque d'image** : Overlay optionnel pour améliorer la lisibilité du texte
-- 🔘 **Boutons de contact** : Support de boutons d'action intégrés (redirect, toggle)
+- 🔘 **Boutons de contact** : Support de boutons d'action intégrés (redirect, toggle), sous le texte par défaut
+- ↔️ **Texte et boutons côte à côte** : `splitContact` place le texte d'un côté et les boutons de l'autre (dès 1024px), par exemple pour la bannière au-dessus du footer
 - ♿ **Accessibilité** : Support clavier pour les sélecteurs de carousel, rôles ARIA
 
 ## Configuration JSON
@@ -76,6 +77,35 @@ Composant de bannière hero avec image(s) de fond et texte positionnable. Suppor
   ]
 }
 ```
+
+### Texte et boutons côte à côte (bannière de fin de page)
+
+```json
+{
+  "type": "banner",
+  "features": {
+    "medium": true,
+    "splitContact": true
+  },
+  "title": "Contactez-nous pour plus de renseignements",
+  "images": [{ "name": "contact-hero" }],
+  "textPosition": "center-left",
+  "contact": [
+    {
+      "type": "redirect",
+      "displayedText": "Aller au formulaire de contact",
+      "hiddenText": "contact"
+    },
+    {
+      "type": "call",
+      "displayedText": "Nous appeler",
+      "hiddenText": "04 00 00 00 00"
+    }
+  ]
+}
+```
+
+Le texte garde la position choisie (`textPosition`) ; les boutons, empilés, prennent le côté opposé. Avec une position centrale, texte et boutons sont centrés ensemble. Sous 1024px, les boutons repassent sous le texte.
 
 ### Avec copyright d'image
 

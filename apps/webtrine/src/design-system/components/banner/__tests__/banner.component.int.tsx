@@ -252,6 +252,21 @@ describe("<Banner />", () => {
       );
     });
 
+    it("should render contact buttons beside the text with splitContact", () => {
+      render(
+        <Banner
+          {...contactData}
+          features={{ ...contactData.features, splitContact: true }}
+        />,
+      );
+
+      const textGroup = screen.getByRole("heading", { level: 1 }).parentElement;
+      expect(textGroup).not.toContainElement(
+        screen.getByRole("button", { name: /Call us/ }),
+      );
+      expect(screen.getByTestId("bannerRoot").className).toMatch(/split/);
+    });
+
     it("should render contact container", () => {
       const { container } = render(<Banner {...contactData} />);
 

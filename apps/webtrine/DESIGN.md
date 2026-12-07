@@ -217,8 +217,11 @@ Chaleureux, ronds, réactifs sans en faire trop.
 - **Mobile :** menu burger sous 1024px ; logo masqué sous 768px.
 - **Mode sombre :** le bouton existe (`darkMode`, attribut `data-theme`), mais aucun token sombre n'est encore lu ; le mode sombre n'est pas encore supporté.
 
+### Description (`Description`)
+Section texte et image, le cœur des pages de contenu. Sous 1024px, l'image et le texte s'empilent (`isTextBefore` met le texte en premier). Dès 1024px, l'image flotte à gauche (à droite avec `isReversed`) et le texte l'habille ; avec `isCentered`, image et texte sont côte à côte, centrés verticalement, sans habillage. L'image (26rem maximum, coins 24px) est toujours alignée sur le bord du texte, séparée par un seul écart `clamp(1.5rem, 3vw, 3rem)`. Les paragraphes sont espacés de 1rem, le bouton de 1.5rem et aligné sur le texte. La section est limitée à 72rem de large ; un texte sans image prend toute cette largeur. Les légendes d'image sont des `figcaption`.
+
 ### Bannière hero (`Banner`)
-Le présentoir principal de chaque site. Image plein cadre avec sources portrait et paysage, voile noir optionnel à 40 % (`mask`), groupe titre, sous-titres et boutons placé par `textPosition` (voir Layout). Titre en Display, sous-titres en gras (700) à `clamp(1.25rem, 1rem + 0.5vw, 1.5rem)`, pour rester du « grand texte » WCAG (3:1) sur les photos, ombre de texte légère. Carrousel optionnel (`multi`) : fondu de 1s entre les images (coupé si l'utilisateur réduit les animations), points de 12px dans une zone cliquable de 32px. Fond sombre (#1a1a1a) pendant le chargement de l'image, pour que le texte clair reste lisible.
+Le présentoir principal de chaque site. Image plein cadre avec sources portrait et paysage, voile noir optionnel à 40 % (`mask`), groupe titre, sous-titres et boutons placé par `textPosition` (voir Layout). Titre en Display, sous-titres en gras (700) à `clamp(1.25rem, 1rem + 0.5vw, 1.5rem)`, pour rester du « grand texte » WCAG (3:1) sur les photos, ombre de texte légère. Les boutons se placent sous le texte ; avec `splitContact` (bannière de fin de page, au-dessus du footer), texte et boutons sont côte à côte dès 1024px : le texte garde sa position, les boutons empilés prennent le côté opposé. Carrousel optionnel (`multi`) : fondu de 1s entre les images (coupé si l'utilisateur réduit les animations), points de 12px dans une zone cliquable de 32px. Fond sombre (#1a1a1a) pendant le chargement de l'image, pour que le texte clair reste lisible.
 
 ## Do's and Don'ts
 

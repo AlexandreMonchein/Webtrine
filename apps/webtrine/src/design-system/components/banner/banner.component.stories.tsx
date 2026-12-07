@@ -178,3 +178,36 @@ export const Positions: Story = {
     </div>
   ),
 };
+
+const twoButtons: BannerDatas["contact"] = [
+  {
+    type: "redirect",
+    displayedText: "Aller au formulaire de contact",
+    hiddenText: "contact",
+  },
+  { type: "call", displayedText: "Nous appeler", hiddenText: "04 00 00 00 00" },
+];
+
+// splitContact : texte d'un côté, boutons de l'autre (bannière au-dessus du footer)
+export const TexteEtBoutonsCoteACote: Story = {
+  name: "Texte et boutons côte à côte (splitContact)",
+  render: () => (
+    <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
+      {(["center-left", "center", "center-right"] as TextPosition[]).map(
+        (position) => (
+          <div key={position}>
+            <h3 style={{ marginBottom: "1rem", color: "#666" }}>{position}</h3>
+            <BannerComponent
+              {...defaultArgs}
+              features={{ ...defaultArgs.features, splitContact: true }}
+              title="Contactez-nous pour plus de renseignements"
+              subTitle="Notre équipe vous accompagne dans votre projet"
+              textPosition={position}
+              contact={twoButtons}
+            />
+          </div>
+        ),
+      )}
+    </div>
+  ),
+};

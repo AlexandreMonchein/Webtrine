@@ -297,8 +297,9 @@ test.describe("Visual Regression Tests", () => {
               // Full page screenshot with visual regression detection
               const screenshotName = `${customer}-${route.name.toLowerCase().replace(/\s+/g, "-")}-${viewport.name}.png`;
 
+              // Soft: a mismatch must not stop the loop, so every route gets compared
               // eslint-disable-next-line no-await-in-loop
-              await expect(page).toHaveScreenshot(screenshotName, {
+              await expect.soft(page).toHaveScreenshot(screenshotName, {
                 fullPage: true,
                 animations: "disabled" as const,
                 timeout: 30000,

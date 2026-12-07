@@ -1,6 +1,6 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { ToggleButton } from "../classicButton.component";
 
@@ -172,6 +172,29 @@ describe("<ToggleButton />", () => {
       // Both texts should be in offscreen container
       const offscreenSpans = offscreenContainer?.querySelectorAll("span");
       expect(offscreenSpans).toHaveLength(2);
+    });
+  });
+
+  describe("Width on resize", () => {
+    it("should re-measure the text width when the window is resized", () => {
+      let width = 100;
+      const spy = vi
+        .spyOn(HTMLElement.prototype, "offsetWidth", "get")
+        .mockImplementation(() => width);
+
+      render(
+        <ToggleButton type="call" displayedText="Show" hiddenText="Hidden" />,
+      );
+      const text = screen.getByRole("button").querySelector("span");
+      expect(text).toHaveStyle({ width: "100px" });
+
+      width = 150;
+      act(() => {
+        window.dispatchEvent(new Event("resize"));
+      });
+      expect(text).toHaveStyle({ width: "150px" });
+
+      spy.mockRestore();
     });
   });
 

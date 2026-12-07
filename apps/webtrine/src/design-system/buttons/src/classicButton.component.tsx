@@ -22,11 +22,20 @@ export const ToggleButton = ({
   };
 
   useLayoutEffect(() => {
-    if (displayedRef.current && hiddenRef.current) {
-      const displayedWidth = displayedRef.current.offsetWidth;
-      const hiddenWidth = hiddenRef.current.offsetWidth;
-      setButtonWidth(Math.max(displayedWidth, hiddenWidth));
-    }
+    const measure = () => {
+      if (displayedRef.current && hiddenRef.current) {
+        const displayedWidth = displayedRef.current.offsetWidth;
+        const hiddenWidth = hiddenRef.current.offsetWidth;
+        setButtonWidth(Math.max(displayedWidth, hiddenWidth));
+      }
+    };
+
+    measure();
+    // Text size follows viewport breakpoints and web fonts load late: re-measure
+    document.fonts?.ready.then(measure);
+    window.addEventListener("resize", measure);
+
+    return () => window.removeEventListener("resize", measure);
   }, []);
 
   return (

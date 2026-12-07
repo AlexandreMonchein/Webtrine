@@ -30,9 +30,9 @@ const Description: React.FC<DescriptionProps> = (datas) => {
           key={`${item.button.label}-${index}`}
           className={styles.buttonWrapper}
         >
-          <button type="button" className={styles.buttonLink}>
-            <Link to={item.button.to}>{item.button.label}</Link>
-          </button>
+          <Link to={item.button.to} className={styles.buttonLink}>
+            {item.button.label}
+          </Link>
         </div>
       );
     }
@@ -50,6 +50,8 @@ const Description: React.FC<DescriptionProps> = (datas) => {
 
     return null;
   };
+
+  const hasImages = Boolean(images && images.length !== 0);
 
   return (
     <section
@@ -71,34 +73,33 @@ const Description: React.FC<DescriptionProps> = (datas) => {
             [styles.isCentered]: isCentered,
           })}
         >
-          {images && images.length !== 0 ? (
+          {hasImages ? (
             <div
               className={classNames(styles.imageContainer, {
                 [styles.isReversed]: isReversed,
                 [styles.isCentered]: isCentered,
               })}
             >
-              {images.map((image) => (
-                <div key={image.name}>
+              {images?.map((image, index) => (
+                <figure
+                  key={`${image.name}-${index}`}
+                  className={styles.figure}
+                >
                   <img
                     src={`${import.meta.env.BASE_URL}assets/${customer}/${image.name}.webp`}
                     alt={image.alt}
-                    className={classNames(styles.image, {
-                      [styles.isCentered]: isCentered,
-                    })}
+                    className={styles.image}
                   />
                   {image.description ? (
-                    <p style={{ textAlign: "center" }}>{image.description}</p>
+                    <figcaption className={styles.caption}>
+                      {image.description}
+                    </figcaption>
                   ) : null}
-                </div>
+                </figure>
               ))}
             </div>
           ) : null}
-          <div
-            className={classNames(styles.textContent, {
-              [styles.isCentered]: isCentered,
-            })}
-          >
+          <div className={styles.textContent}>
             {content
               ? content.map((item, index) => renderContentItem(item, index))
               : null}

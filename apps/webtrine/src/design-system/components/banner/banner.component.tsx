@@ -10,7 +10,13 @@ const Banner = (datas: BannerDatas) => {
   const customer = getCustomer();
 
   const {
-    features: { multi, medium = false, mask = true, logoAsTitle = false },
+    features: {
+      multi,
+      medium = false,
+      mask = true,
+      logoAsTitle = false,
+      splitContact = false,
+    },
     title,
     subTitle,
     subTitle2,
@@ -77,23 +83,29 @@ const Banner = (datas: BannerDatas) => {
     );
   };
 
+  const isSplit = splitContact && Boolean(contact?.length);
+
+  const contactButtons = contact ? (
+    <div className={styles.contactContainer}>
+      {contact.map((info, index) => (
+        <ToggleButton key={`${info.type}-${index}`} {...info} />
+      ))}
+    </div>
+  ) : null;
+
   return (
     <section
       className={classNames(styles.content, styles[textPositionClass], {
         [styles.medium]: medium,
+        [styles.split]: isSplit,
       })}
       data-testid="bannerRoot"
     >
       <div className={styles.textContainer}>
         {renderTitleContent()}
-        {contact ? (
-          <div className={styles.contactContainer}>
-            {contact.map((info, index) => (
-              <ToggleButton key={`${info.type}-${index}`} {...info} />
-            ))}
-          </div>
-        ) : null}
+        {isSplit ? null : contactButtons}
       </div>
+      {isSplit ? contactButtons : null}
       <div
         className={classNames(styles.backgroundContainer, {
           [styles.mask]: mask,
