@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T12:53:32+00:00",
+  "title": "Design System: Webtrine",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Blanc vitrine",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "cssVar": "--theme-color-primary",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#222222",
+          "#3a3a3a",
+          "#5b5b5b",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "secondary": {
+        "role": "secondary",
+        "displayName": "Bleu marine Webtrine",
+        "canonical": "oklch(35.0% 0.060 246.8)",
+        "cssVar": "--theme-color-secondary",
+        "tonalRamp": [
+          "#060c11",
+          "#18232d",
+          "#2c3c4c",
+          "#455e74",
+          "#6384a3",
+          "#8da8c2",
+          "#b8cde1",
+          "#e2f1ff"
+        ]
+      },
+      "tertiary": {
+        "role": "neutral",
+        "displayName": "Noir texte",
+        "canonical": "oklch(0.0% 0.000 0.0)",
+        "cssVar": "--theme-color-tertiary",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#222222",
+          "#3a3a3a",
+          "#5b5b5b",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "quaternary": {
+        "role": "secondary",
+        "displayName": "Or d'accent",
+        "canonical": "oklch(77.8% 0.160 71.5)",
+        "cssVar": "--theme-color-quaternary",
+        "tonalRamp": [
+          "#130800",
+          "#311d01",
+          "#513304",
+          "#7c500a",
+          "#ad7212",
+          "#d6963e",
+          "#f2c184",
+          "#feebd5"
+        ]
+      },
+      "quinary": {
+        "role": "tertiary",
+        "displayName": "Violet témoin",
+        "canonical": "oklch(62.7% 0.233 303.9)",
+        "cssVar": "--theme-color-quinary",
+        "tonalRamp": [
+          "#11041e",
+          "#2c1046",
+          "#4b2072",
+          "#7234ab",
+          "#a04cee",
+          "#bd84fd",
+          "#d8bbff",
+          "#f2eafe"
+        ]
+      },
+      "hover": {
+        "role": "secondary",
+        "displayName": "Or de survol",
+        "canonical": "oklch(77.8% 0.160 71.5)",
+        "cssVar": "--theme-color-hover",
+        "tonalRamp": [
+          "#130800",
+          "#311d01",
+          "#513304",
+          "#7c500a",
+          "#ad7212",
+          "#d6963e",
+          "#f2c184",
+          "#feebd5"
+        ]
+      },
+      "background-1": {
+        "role": "neutral",
+        "displayName": "Gris brume",
+        "canonical": "oklch(94.5% 0.008 228.9)",
+        "cssVar": "--theme-color-background-1",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#202223",
+          "#383b3c",
+          "#585b5d",
+          "#7c8184",
+          "#a1a5a8",
+          "#c8cbcd",
+          "#eceff0"
+        ]
+      },
+      "background-2": {
+        "role": "neutral",
+        "displayName": "Blanc carte",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "cssVar": "--theme-color-background-2",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#222222",
+          "#3a3a3a",
+          "#5b5b5b",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "foreground-1": {
+        "role": "secondary",
+        "displayName": "Texte d'accent",
+        "canonical": "oklch(77.8% 0.160 71.5)",
+        "cssVar": "--theme-color-foreground-1",
+        "tonalRamp": [
+          "#130800",
+          "#311d01",
+          "#513304",
+          "#7c500a",
+          "#ad7212",
+          "#d6963e",
+          "#f2c184",
+          "#feebd5"
+        ]
+      },
+      "foreground-2": {
+        "role": "neutral",
+        "displayName": "Texte secondaire",
+        "canonical": "oklch(0.0% 0.000 0.0)",
+        "cssVar": "--theme-color-foreground-2",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#222222",
+          "#3a3a3a",
+          "#5b5b5b",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "utility-1": {
+        "role": "utility",
+        "displayName": "Erreur",
+        "canonical": "oklch(57.7% 0.215 27.3)",
+        "cssVar": "--theme-color-utility-1",
+        "tonalRamp": [
+          "#1d0201",
+          "#430706",
+          "#6e1210",
+          "#a5201e",
+          "#e4312e",
+          "#fe7367",
+          "#feb6ac",
+          "#ffe9e5"
+        ]
+      },
+      "utility-2": {
+        "role": "utility",
+        "displayName": "Succès",
+        "canonical": "oklch(62.7% 0.170 149.2)",
+        "cssVar": "--theme-color-utility-2",
+        "tonalRamp": [
+          "#001003",
+          "#022a0e",
+          "#06471d",
+          "#0d6d30",
+          "#179946",
+          "#60bc74",
+          "#9bdea6",
+          "#cefdd5"
+        ]
+      },
+      "utility-3": {
+        "role": "utility",
+        "displayName": "Alerte",
+        "canonical": "oklch(64.6% 0.194 41.1)",
+        "cssVar": "--theme-color-utility-3",
+        "tonalRamp": [
+          "#1a0400",
+          "#3e1000",
+          "#662000",
+          "#97380b",
+          "#d25114",
+          "#f47f52",
+          "#feb79d",
+          "#ffe9e1"
+        ]
+      },
+      "utility-4": {
+        "role": "utility",
+        "displayName": "Information / lien",
+        "canonical": "oklch(54.6% 0.215 262.9)",
+        "cssVar": "--theme-color-utility-4",
+        "tonalRamp": [
+          "#020921",
+          "#081e4c",
+          "#14357b",
+          "#2352b7",
+          "#3575fe",
+          "#75a3fc",
+          "#b0cbfe",
+          "#e6efff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Titre de la bannière hero uniquement."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "h1 global hors bannière."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h2 de section ; 2rem dès 1440px."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphes et listes ; 1.125rem dès 1440px, 1.5rem dès 1920px.",
+        "cssVar": "--text-font-size"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Libellés de formulaire, aides, petites mentions.",
+        "cssVar": "--description-font-size"
+      }
+    },
+    "shadows": [
+      {
+        "name": "repos",
+        "value": "0 4px 12px rgba(0, 0, 0, 0.1)",
+        "purpose": "Cartes et surfaces posées."
+      },
+      {
+        "name": "survol",
+        "value": "0 4px 12px rgba(0, 0, 0, 0.15)",
+        "purpose": "Bouton d'appel à l'action au survol ou au focus."
+      },
+      {
+        "name": "survol-carte",
+        "value": "0 4px 10px rgba(0, 0, 0, 0.2)",
+        "purpose": "Carte au survol ou au focus."
+      },
+      {
+        "name": "pression",
+        "value": "0 2px 6px rgba(0, 0, 0, 0.1)",
+        "purpose": "Bouton enfoncé."
+      },
+      {
+        "name": "anneau-focus",
+        "value": "0 0 0 3px var(--theme-color-tertiary)",
+        "purpose": "Halo du focus global, avec contour 2px primary décalé de 2px."
+      }
+    ],
+    "motion": [
+      {
+        "name": "etat-standard",
+        "value": "0.3s ease",
+        "purpose": "Transitions de couleur, d'ombre et d'opacité."
+      },
+      {
+        "name": "etat-rapide",
+        "value": "0.2s ease",
+        "purpose": "Agrandissement des boutons, couleur des liens."
+      },
+      {
+        "name": "navbar",
+        "value": "transform 0.5s",
+        "purpose": "Navbar qui se masque ou réapparaît au défilement."
+      },
+      {
+        "name": "fondu-carrousel",
+        "value": "opacity 1s ease-in-out",
+        "purpose": "Fondu entre images de bannière ; coupé avec prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "bp-min-small",
+        "value": "600px"
+      },
+      {
+        "name": "bp-min-medium",
+        "value": "768px"
+      },
+      {
+        "name": "bp-min-large",
+        "value": "1024px"
+      },
+      {
+        "name": "bp-min-xlarge",
+        "value": "1440px"
+      },
+      {
+        "name": "bp-min-wide",
+        "value": "1920px"
+      }
+    ],
+    "multiTenant": {
+      "note": "Valeurs de la maison Webtrine (client webtrine). Chaque client remplit les mêmes rôles dans config/customer/{client}/style.config.json, injectés en --{token}-override.",
+      "source": "config/customer/{client}/style.config.json"
+    }
+  },
+  "components": [
+    {
+      "name": "Bouton bascule",
+      "kind": "button",
+      "refersTo": "button-toggle",
+      "description": "Bouton pilule de la bannière et des blocs contact ; révèle un texte caché (téléphone, redirection).",
+      "html": "<button class=\"ds-btn-toggle\" type=\"button\">Nous contacter</button>",
+      "css": ".ds-btn-toggle { background: var(--theme-color-background-2, #ffffff); color: var(--theme-color-foreground-2, #000000); border: 0; border-radius: 50px; padding: 15px 30px; font: inherit; white-space: nowrap; cursor: pointer; transition: opacity 0.25s ease-in-out; } .ds-btn-toggle:hover, .ds-btn-toggle:focus-visible { opacity: 0.8; } .ds-btn-toggle:focus-visible { outline: 2px solid var(--theme-color-primary, #ffffff); outline-offset: 2px; box-shadow: 0 0 0 3px var(--theme-color-tertiary, #000000); }"
+    },
+    {
+      "name": "Appel à l'action principal",
+      "kind": "button",
+      "refersTo": "button-cta-primary",
+      "description": "Action principale d'une section ; couleurs échangées et léger soulèvement au survol.",
+      "html": "<button class=\"ds-cta ds-cta-primary\" type=\"button\">Demander un devis</button>",
+      "css": ".ds-cta { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 50px; padding: 12px 24px; font: inherit; line-height: 1.2; cursor: pointer; transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease; } .ds-cta:hover, .ds-cta:focus-visible { transform: scale(1.05); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); } .ds-cta:active { transform: scale(0.98); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); } .ds-cta:focus-visible { outline: 2px solid var(--theme-color-primary, #ffffff); outline-offset: 2px; } .ds-cta-primary { background: var(--theme-color-quinary, #A855F7); color: var(--theme-color-tertiary, #000000); } .ds-cta-primary:hover, .ds-cta-primary:focus-visible { background: var(--theme-color-quaternary, #f5a320); color: var(--theme-color-primary, #ffffff); }"
+    },
+    {
+      "name": "Appel à l'action secondaire",
+      "kind": "button",
+      "refersTo": "button-cta-secondary",
+      "description": "Variante secondaire, fond or d'accent ; s'inverse au survol.",
+      "html": "<button class=\"ds-cta ds-cta-secondary\" type=\"button\">Voir les tarifs</button>",
+      "css": ".ds-cta { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 50px; padding: 12px 24px; font: inherit; line-height: 1.2; cursor: pointer; transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease; } .ds-cta:hover, .ds-cta:focus-visible { transform: scale(1.05); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); } .ds-cta:active { transform: scale(0.98); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); } .ds-cta-secondary { background: var(--theme-color-quaternary, #f5a320); color: var(--theme-color-primary, #ffffff); } .ds-cta-secondary:hover, .ds-cta-secondary:focus-visible { background: var(--theme-color-quinary, #A855F7); color: var(--theme-color-tertiary, #000000); }"
+    },
+    {
+      "name": "Carte",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Carte de service ou d'avantage, image carrée optionnelle, ombre douce renforcée au survol.",
+      "html": "<article class=\"ds-card\" tabindex=\"0\"><div class=\"ds-card-img\"></div><h3 class=\"ds-card-title\">Visites à domicile</h3><p class=\"ds-card-text\">Passage quotidien, câlins et nouvelles en photo.</p></article>",
+      "css": ".ds-card { display: flex; flex-direction: column; gap: 0.5rem; max-width: 280px; padding: 1rem; background: var(--theme-color-background-2, #ffffff); color: var(--theme-color-tertiary, #000000); border-radius: 16px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); transition: box-shadow 0.3s ease-in-out; } .ds-card:hover, .ds-card:focus-visible { box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); outline: none; } .ds-card-img { aspect-ratio: 1; border-radius: 4px; background: var(--theme-color-background-1, #E8EEF1); margin-bottom: 0.5rem; } .ds-card-title { margin: 0; font-weight: 700; } .ds-card-text { margin: 0; }"
+    },
+    {
+      "name": "Champ de formulaire",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Champ de contact avec libellé visible au-dessus.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-label\">Votre e-mail</span><input class=\"ds-input\" type=\"email\" placeholder=\"nom@exemple.fr\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; max-width: 320px; } .ds-label { font-size: 1rem; color: var(--theme-color-tertiary, #000000); } .ds-input { padding: 10px; font: inherit; border: 1px solid var(--theme-color-tertiary, #000000); border-radius: 5px; } .ds-input:focus-visible { outline: 2px solid var(--theme-color-primary, #ffffff); outline-offset: 2px; box-shadow: 0 0 0 3px var(--theme-color-tertiary, #000000); }"
+    },
+    {
+      "name": "Barre de navigation",
+      "kind": "nav",
+      "refersTo": "navbar",
+      "description": "Navbar classique fixe au fond de la couleur de marque.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-logo\">Webtrine</span><ul class=\"ds-nav-links\"><li><a href=\"#\">Accueil</a></li><li><a href=\"#\">Services</a></li><li><a href=\"#\">Contact</a></li></ul></nav>",
+      "css": ".ds-nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px; background: var(--theme-color-secondary, #1E3D58); border-bottom: 1px solid rgba(255, 255, 255, 0.3); } .ds-nav-logo { color: var(--theme-color-primary, #ffffff); font-weight: 700; } .ds-nav-links { display: flex; gap: 24px; margin: 0; padding: 0; list-style: none; } .ds-nav-links a { color: var(--theme-color-primary, #ffffff); text-decoration: none; transition: color 0.2s ease; } .ds-nav-links a:hover, .ds-nav-links a:focus-visible { color: var(--theme-color-hover, #f5a320); }"
+    },
+    {
+      "name": "Bannière hero",
+      "kind": "custom",
+      "refersTo": "banner",
+      "description": "Présentoir principal : image plein cadre, voile optionnel, groupe titre/sous-titre/bouton placé sur une grille 3×3.",
+      "html": "<section class=\"ds-hero\"><div class=\"ds-hero-text\"><h1 class=\"ds-hero-title\">Chill Paws</h1><p class=\"ds-hero-sub\">Votre pet-sitter professionnel à domicile</p><button class=\"ds-btn-toggle\" type=\"button\">Nous contacter</button></div></section>",
+      "css": ".ds-hero { position: relative; display: grid; place-items: center end; min-height: 320px; padding: clamp(2rem, 6vw, 4rem); background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), #1a1a1a; } .ds-hero-text { display: flex; flex-direction: column; align-items: end; max-width: 40rem; text-align: end; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); } .ds-hero-title { margin: 0; color: var(--theme-color-primary, #ffffff); font-size: clamp(2rem, 1.25rem + 2.5vw, 3.75rem); line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; } .ds-hero-sub { margin: 1rem 0 2rem; color: var(--theme-color-primary, #ffffff); font-size: clamp(1.25rem, 1rem + 0.5vw, 1.5rem); font-weight: 700; line-height: 1.4; } .ds-btn-toggle { background: var(--theme-color-background-2, #ffffff); color: var(--theme-color-foreground-2, #000000); border: 0; border-radius: 50px; padding: 15px 30px; font: inherit; text-shadow: none; cursor: pointer; transition: opacity 0.25s ease-in-out; } .ds-btn-toggle:hover, .ds-btn-toggle:focus-visible { opacity: 0.8; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La Vitrine à habiller",
+    "overview": "**Creative North Star: \"La Vitrine à habiller\"**\n\nWebtrine est un kit de vitrine que chaque commerce habille à ses couleurs. Les présentoirs (sections, cartes, boutons, formulaires, bannières) sont simples, solides et partagés par tous les clients ; la couleur, la typographie, les images et le ton appartiennent au commerce. Une pet-sitter, un laboratoire de prothèses dentaires et un salon de tatouage tournent sur les mêmes composants et doivent chacun ressembler à eux-mêmes.\n\nL'ambiance est chaleureuse, soignée et accessible. Les formes sont arrondies (boutons pilule, cartes à coins doux), le relief est discret et ne se renforce qu'en réponse à une interaction, et le mouvement reste court. La structure est sobre et lisible pour que l'identité du client porte la page, et pour que chaque visiteur, y compris au clavier, au lecteur d'écran ou en basse vision, s'y retrouve sans effort.\n\nLe système est piloté par des tokens : chaque composant lit des rôles (`--theme-color-*`, `--*-font-size`, `--z-index-*`) et chaque client remplit ces rôles dans son `config/customer/{client}/style.config.json`. Les valeurs de ce fichier sont celles de la maison Webtrine (client `webtrine`) ; les autres clients les remplacent. Effets d'agence tape-à-l'œil refusés : pas de parallaxe, pas d'animation lourde, rien qui ralentisse ou gêne la lecture.",
+    "keyCharacteristics": [
+      "Composants partagés, identité 100 % client via les tokens.",
+      "Formes arrondies et chaleureuses : pilule pour les actions, 16px pour les cartes, 5px pour les champs.",
+      "Relief doux, renforcé seulement au survol ou au focus.",
+      "Accessibilité intégrée au composant, jamais rajoutée site par site.",
+      "Mouvement court (0.2s à 0.3s), fondus plutôt que déplacements."
+    ],
+    "rules": [
+      {
+        "name": "The Role Not Value Rule",
+        "body": "Un composant ne code jamais une couleur en dur : il lit un rôle `var(--theme-color-*)`. Une couleur qui n'existe que chez un client va dans son `style.config.json`, jamais dans le CSS du composant.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paired Contrast Rule",
+        "body": "Chaque couple fond/texte d'un composant (par exemple `background-2` + `foreground-2` du bouton bascule) doit atteindre 4.5:1 dans le thème de chaque client. Le couple est vérifié au moment où un client choisit ses valeurs : chez Chill Paws, texte blanc sur beige (#F2D9BB) ne passe pas aujourd'hui.",
+        "section": "colors"
+      },
+      {
+        "name": "The Readable First Rule",
+        "body": "Les titres posés sur une image gardent un interligne serré (1.1) et une ombre portée légère ; le texte courant ne descend jamais sous 1rem.",
+        "section": "typography"
+      },
+      {
+        "name": "The Shared Gutter Rule",
+        "body": "Toutes les variantes d'un même composant partagent la même zone de sécurité ; une position ou une variante ne crée jamais son propre décalage.",
+        "section": "layout"
+      },
+      {
+        "name": "The State Lift Rule",
+        "body": "Une ombre plus marquée signale toujours une interaction (survol, focus, clic), jamais une décoration au repos.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** lire chaque couleur depuis un rôle `var(--theme-color-*)` et chaque taille de texte depuis `--*-font-size` quand le token existe.",
+      "**Do** garder les actions en pilule (50px) et les cartes à 16px, pour que tous les clients partagent la même silhouette chaleureuse.",
+      "**Do** réserver les ombres plus marquées au survol, au focus et au clic.",
+      "**Do** vérifier chaque couple fond/texte à 4.5:1 dans le thème du client avant de livrer.",
+      "**Do** garder les transitions entre 0.2s et 0.3s, et couper les fondus quand l'utilisateur demande moins d'animations.",
+      "**Do** placer les variantes d'un composant dans une seule zone de sécurité partagée."
+    ],
+    "donts": [
+      "**Don't** ajouter de parallaxe, d'animation lourde ou d'effet tape-à-l'œil qui ralentit ou gêne la lecture.",
+      "**Don't** coder une couleur de client en dur dans le CSS d'un composant.",
+      "**Don't** utiliser le violet `quinary` des thèmes `webtrine` et `showcase` comme couleur de marque : c'est un marqueur temporaire.",
+      "**Don't** activer le mode sombre dans la config d'un client tant qu'il n'a pas de tokens sombres.",
+      "**Don't** utiliser des ombres dures ou colorées, ni de coins vifs sur un élément interactif.",
+      "**Don't** descendre le texte courant sous 1rem."
+    ]
+  }
+}

@@ -5,15 +5,73 @@
    ======================================== */
 
 .content {
-  width: 100%;
-  height: 100vh;
+  /* 3×3 placement: position classes only set these two axes */
+  --banner-x: center;
+  --banner-y: center;
+  --banner-measure: 40rem;
+
+  /* Horizontal position applies from tablet up; phones center the group */
+  --banner-align: center;
+
   position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  display: grid;
+  place-items: var(--banner-y) var(--banner-align);
+  width: 100%;
+  min-height: 100svh;
+  padding-block: clamp(5rem, 12svh, 8rem);
+  padding-inline: clamp(1.5rem, 6vw, 7.5rem);
+  overflow: hidden;
+  text-align: var(--banner-align);
+
+  @media (--bp-min-medium) {
+    --banner-align: var(--banner-x);
+  }
 
   &.medium {
-    height: 70vh;
+    min-height: 70svh;
+  }
+
+  /* Position variants */
+  &.topLeft {
+    --banner-y: start;
+    --banner-x: start;
+  }
+
+  &.centerLeft {
+    --banner-x: start;
+  }
+
+  &.bottomLeft {
+    --banner-y: end;
+    --banner-x: start;
+  }
+
+  &.centerTop {
+    --banner-y: start;
+    --banner-measure: 52rem;
+  }
+
+  &.center {
+    --banner-measure: 52rem;
+  }
+
+  &.centerBottom {
+    --banner-y: end;
+    --banner-measure: 52rem;
+  }
+
+  &.topRight {
+    --banner-y: start;
+    --banner-x: end;
+  }
+
+  &.centerRight {
+    --banner-x: end;
+  }
+
+  &.bottomRight {
+    --banner-y: end;
+    --banner-x: end;
   }
 }
 
@@ -23,30 +81,25 @@
 
 .backgroundContainer {
   position: absolute;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  background-color: white;
+  inset: 0;
+
+  /* Dark fallback keeps light text legible while the image loads */
+  background-color: #1a1a1a;
   z-index: var(--z-index-backgrounds);
 
   &.mask::before {
     content: '';
-    background: #000;
-    z-index: calc(var(--z-index-backgrounds) + 1);
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
     position: absolute;
+    inset: 0;
+    background: #000;
     opacity: 0.4;
+    z-index: calc(var(--z-index-backgrounds) + 1);
   }
 }
 
 .background {
   position: absolute;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -57,225 +110,78 @@
   &.active {
     opacity: 1;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 .redirectLink {
   position: absolute;
-  z-index: calc(var(--z-index-backgrounds) + 3);
-  padding: 12px;
   bottom: 0;
-  text-decoration: none;
+  padding: 12px;
   color: var(--theme-color-primary);
+  text-decoration: none;
+  z-index: calc(var(--z-index-backgrounds) + 3);
 }
 
 /* ========================================
-   OVERLAY & TEXT CONTAINER
+   TEXT GROUP (title, subtitles, actions)
    ======================================== */
-
-.overlay {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-  padding: 120px;
-  gap: 64px;
-
-  @media (--bp-max-medium) {
-    flex-direction: column;
-    padding: 20px 40px;
-    gap: 32px;
-  }
-
-  @media (--bp-min-wide) {
-    gap: 128px;
-    padding: 0 240px;
-  }
-}
 
 .textContainer {
-  position: absolute;
-  width: 40%;
-  height: auto;
+  position: relative;
+  z-index: var(--z-index-text);
   display: flex;
   flex-direction: column;
-
-  @media (--bp-max-medium) {
-    display: flex !important;
-    justify-content: center !important;
-    padding: 0 !important;
-    text-align: center !important;
-    position: relative !important;
-    inset: 0 !important;
-    width: 100% !important;
-  }
-
-  &.isSplit {
-    top: 0 !important;
-    left: 0 !important;
-    width: auto !important;
-    padding: 0 !important;
-  }
-
-  &.medium {
-    position: relative;
-  }
-
-  /* Position variants */
-  &.topLeft {
-    top: 5vh;
-    left: 5vh;
-    text-align: start;
-  }
-
-  &.centerLeft {
-    top: 30vh;
-    left: 5vh;
-    text-align: start;
-
-    &.medium {
-      top: 0;
-      left: 0;
-      width: 100%;
-      padding-right: 50%;
-      padding-left: 5%;
-    }
-  }
-
-  &.bottomLeft {
-    bottom: 10vh;
-    left: 5vh;
-    text-align: start;
-  }
-
-  &.centerTop {
-    top: 5vh;
-    left: 50vh;
-    text-align: center;
-  }
-
-  &.center {
-    top: 40vh;
-    text-align: center;
-
-    &.medium {
-      top: 0;
-      left: 0;
-      width: 100%;
-    }
-  }
-
-  &.centerBottom {
-    bottom: 10vh;
-    left: 50vh;
-    text-align: center;
-  }
-
-  &.topRight {
-    top: 5vh;
-    right: 5vh;
-    text-align: end;
-  }
-
-  &.centerRight {
-    top: 30vh;
-    right: 5vh;
-    text-align: end;
-
-    &.medium {
-      top: 0;
-      left: 0;
-      width: 100%;
-      padding-left: 50%;
-      padding-right: 5%;
-    }
-  }
-
-  &.bottomRight {
-    bottom: 10vh;
-    right: 5vh;
-    text-align: end;
-  }
+  align-items: var(--banner-align);
+  width: 100%;
+  max-width: var(--banner-measure);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
 }
 
-/* ========================================
-   TEXT CONTENT
-   ======================================== */
-
 .title {
-  z-index: var(--z-index-text);
-  color: var(--theme-color-primary);
-  padding: 0 48px;
   margin: 0;
-
-  @media (--bp-max-medium) {
-    padding: 0 24px;
-    display: flex;
-    justify-content: center;
-  }
+  color: var(--theme-color-primary);
+  font-size: clamp(2rem, 1.25rem + 2.5vw, 3.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 
 .subTitle {
-  z-index: var(--z-index-text);
-  color: var(--theme-color-primary);
-  padding: 0 48px;
   margin: 0;
+  padding: 0;
+  color: var(--theme-color-primary);
 
-  @media (--bp-max-medium) {
-    padding: 0 24px;
-    display: flex;
-    justify-content: center;
+  /* Bold and ≥20px so it counts as WCAG large text (3:1) over photos */
+  font-size: clamp(1.25rem, 1rem + 0.5vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.4;
+  text-wrap: pretty;
+
+  .title + & {
+    margin-top: 1rem;
+  }
+
+  & + & {
+    margin-top: 0.25rem;
   }
 }
 
 /* Logo as title */
 .logoContainer {
-  z-index: var(--z-index-text);
   display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 0 48px;
-
-  @media (--bp-max-medium) {
-    padding: 0 24px;
-  }
 }
 
 .logo {
   max-width: 100%;
-  height: auto;
+  max-height: 40svh;
   width: auto;
-  max-height: 60vh;
+  height: auto;
 
-  @media (--bp-max-medium) {
-    max-height: 40vh;
-  }
-}
-
-/* ========================================
-   CAROUSEL SELECTORS
-   ======================================== */
-
-.selectorsContainer {
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 10px;
-  z-index: var(--z-index-text);
-}
-
-.selector {
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  background-color: var(--theme-color-primary);
-  opacity: 0.5;
-  cursor: pointer;
-  transition: opacity 0.3s ease-in-out;
-
-  &.active {
-    opacity: 1;
+  @media (--bp-min-medium) {
+    max-height: 60svh;
   }
 }
 
@@ -284,10 +190,51 @@
    ======================================== */
 
 .contactContainer {
-  position: relative;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  z-index: calc(var(--z-index-backgrounds) + 2);
+  flex-wrap: wrap;
+  justify-content: var(--banner-align);
+  gap: 0.75rem;
+  margin-top: 2rem;
+  text-shadow: none;
+}
+
+/* ========================================
+   CAROUSEL SELECTORS
+   ======================================== */
+
+.selectorsContainer {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  z-index: var(--z-index-text);
+}
+
+.selector {
+  /* 32px hit area around a 12px dot */
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  cursor: pointer;
+
+  &::before {
+    content: '';
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background-color: var(--theme-color-primary);
+    opacity: 0.5;
+    transition: opacity 0.2s ease-out;
+  }
+
+  &:hover::before {
+    opacity: 0.8;
+  }
+
+  &.active::before {
+    opacity: 1;
+  }
 }

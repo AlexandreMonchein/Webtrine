@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
 import BannerComponent from "./banner.component";
-import type { BannerDatas } from "./banner.types";
+import type { BannerDatas, TextPosition } from "./banner.types";
 
 // defaultArgs : Définir UNE FOIS, réutiliser partout
 const defaultArgs: BannerDatas = {
@@ -35,10 +35,14 @@ const meta: Meta<typeof BannerComponent> = {
     textPosition: {
       control: "select",
       options: [
-        "center",
+        "top-left",
+        "center-top",
+        "top-right",
         "center-left",
+        "center",
         "center-right",
         "bottom-left",
+        "center-bottom",
         "bottom-right",
       ],
       description: "Position du texte sur la bannière",
@@ -50,7 +54,7 @@ const meta: Meta<typeof BannerComponent> = {
     features: {
       control: "object",
       description:
-        "Configuration : multi (carrousel), medium (taille), textPositionFeature",
+        "Configuration : multi (carrousel), medium (taille), mask, logoAsTitle",
     },
     contact: {
       control: "object",
@@ -134,6 +138,43 @@ export const Overview: Story = {
           ]}
         />
       </div>
+    </div>
+  ),
+};
+
+const positions: TextPosition[] = [
+  "top-left",
+  "center-top",
+  "top-right",
+  "center-left",
+  "center",
+  "center-right",
+  "bottom-left",
+  "center-bottom",
+  "bottom-right",
+];
+
+// Les 9 positions du texte, avec bouton d'action
+export const Positions: Story = {
+  name: "Positions du texte",
+  render: () => (
+    <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
+      {positions.map((position) => (
+        <div key={position}>
+          <h3 style={{ marginBottom: "1rem", color: "#666" }}>{position}</h3>
+          <BannerComponent
+            {...defaultArgs}
+            textPosition={position}
+            contact={[
+              {
+                type: "redirect",
+                displayedText: "Nous contacter",
+                hiddenText: "contact",
+              },
+            ]}
+          />
+        </div>
+      ))}
     </div>
   ),
 };

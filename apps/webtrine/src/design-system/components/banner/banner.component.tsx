@@ -10,13 +10,7 @@ const Banner = (datas: BannerDatas) => {
   const customer = getCustomer();
 
   const {
-    features: {
-      multi,
-      textPositionFeature,
-      medium = false,
-      mask = true,
-      logoAsTitle = false,
-    },
+    features: { multi, medium = false, mask = true, logoAsTitle = false },
     title,
     subTitle,
     subTitle2,
@@ -55,10 +49,6 @@ const Banner = (datas: BannerDatas) => {
     };
   }, [images.length, multi]);
 
-  const handleSelectorClick = (index: number) => {
-    setCurrentIndex(index);
-  };
-
   // Convert kebab-case to camelCase for CSS class names
   const textPositionClass = textPosition.replace(/-([a-z])/g, (g) =>
     g[1].toUpperCase(),
@@ -89,47 +79,21 @@ const Banner = (datas: BannerDatas) => {
 
   return (
     <section
-      className={classNames(styles.content, {
+      className={classNames(styles.content, styles[textPositionClass], {
         [styles.medium]: medium,
       })}
       data-testid="bannerRoot"
     >
-      {contact ? (
-        <div className={styles.overlay}>
-          <div
-            className={classNames(
-              styles.textContainer,
-              styles[textPositionClass],
-              {
-                active: textPositionFeature,
-                [styles.medium]: medium,
-                [styles.isSplit]: contact,
-              },
-            )}
-          >
-            {renderTitleContent()}
-          </div>
+      <div className={styles.textContainer}>
+        {renderTitleContent()}
+        {contact ? (
           <div className={styles.contactContainer}>
             {contact.map((info, index) => (
               <ToggleButton key={`${info.type}-${index}`} {...info} />
             ))}
           </div>
-        </div>
-      ) : (
-        <div
-          className={classNames(
-            styles.textContainer,
-            styles[textPositionClass],
-            {
-              active: textPositionFeature,
-              [styles.medium]: medium,
-              [styles.isSplit]: contact,
-            },
-          )}
-        >
-          {renderTitleContent()}
-        </div>
-      )}
+        ) : null}
+      </div>
       <div
         className={classNames(styles.backgroundContainer, {
           [styles.mask]: mask,
@@ -179,20 +143,15 @@ const Banner = (datas: BannerDatas) => {
       {multi ? (
         <div className={styles.selectorsContainer}>
           {images.map((image, index) => (
-            <div
+            <button
+              type="button"
               key={`image-${image.name}`}
               className={classNames(styles.selector, {
                 [styles.active]: index === currentIndex,
               })}
-              onClick={() => handleSelectorClick(index)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  handleSelectorClick(index);
-                }
-              }}
+              onClick={() => setCurrentIndex(index)}
               aria-label={`Go to slide ${index + 1}`}
+              aria-current={index === currentIndex}
             />
           ))}
         </div>

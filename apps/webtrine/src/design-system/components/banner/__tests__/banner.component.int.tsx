@@ -243,11 +243,13 @@ describe("<Banner />", () => {
       expect(buttons[1]).toHaveTextContent("Contact");
     });
 
-    it("should render overlay when contact is provided", () => {
-      const { container } = render(<Banner {...contactData} />);
+    it("should group contact buttons with the title", () => {
+      render(<Banner {...contactData} />);
 
-      const overlay = container.querySelector('[class*="overlay"]');
-      expect(overlay).toBeInTheDocument();
+      const textGroup = screen.getByRole("heading", { level: 1 }).parentElement;
+      expect(textGroup).toContainElement(
+        screen.getByRole("button", { name: /Call us/ }),
+      );
     });
 
     it("should render contact container", () => {

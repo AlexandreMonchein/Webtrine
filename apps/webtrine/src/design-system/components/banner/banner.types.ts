@@ -25,7 +25,6 @@ export interface BannerContact {
 
 export interface BannerFeatures {
   multi?: boolean;
-  textPositionFeature?: boolean;
   medium?: boolean;
   mask?: boolean;
   logoAsTitle?: boolean;
