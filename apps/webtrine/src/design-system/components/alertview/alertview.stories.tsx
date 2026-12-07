@@ -5,7 +5,7 @@ import type { AlertViewProps } from "./alertview.types";
 
 // defaultArgs : Définir UNE FOIS, réutiliser partout
 const defaultArgs: AlertViewProps = {
-  logo: "logo_webtrine_mono",
+  logo: "placeholder_icon_square",
   title: "Bienvenue sur notre plateforme",
   description:
     "Découvrez toutes les fonctionnalités que nous avons à vous offrir. Commencez dès maintenant votre aventure avec nous.",

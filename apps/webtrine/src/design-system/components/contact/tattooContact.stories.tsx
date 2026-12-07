@@ -57,7 +57,7 @@ type Story = StoryObj<typeof TattooContact>;
 export const Default: Story = {
   args: {
     datas: {
-      logo: "webtrine_logo_2_blanc_noTitle",
+      logo: "placeholder_icon_square",
       artists: [
         { artistName: "John Doe", mail: "john.doe@example.com" },
         { artistName: "Jane Smith", mail: "jane.smith@example.com" },
@@ -71,7 +71,7 @@ export const Default: Story = {
 export const WithArtistWithoutEmail: Story = {
   args: {
     datas: {
-      logo: "webtrine_logo_2_blanc_noTitle",
+      logo: "placeholder_icon_square",
       artists: [
         { artistName: "John Doe", mail: "john.doe@example.com" },
         { artistName: "Jane Smith", mail: null },
@@ -85,7 +85,7 @@ export const WithArtistWithoutEmail: Story = {
 export const ManyArtists: Story = {
   args: {
     datas: {
-      logo: "webtrine_logo_2_blanc_noTitle",
+      logo: "placeholder_icon_square",
       artists: [
         { artistName: "John Doe", mail: "john.doe@example.com" },
         { artistName: "Jane Smith", mail: "jane.smith@example.com" },
@@ -102,7 +102,7 @@ export const ManyArtists: Story = {
 export const SingleArtist: Story = {
   args: {
     datas: {
-      logo: "webtrine_logo_2_blanc_noTitle",
+      logo: "placeholder_icon_square",
       artists: [{ artistName: "John Doe", mail: "john.doe@example.com" }],
     },
   },
@@ -112,7 +112,7 @@ export const SingleArtist: Story = {
 export const OnlyArtistsWithoutEmail: Story = {
   args: {
     datas: {
-      logo: "webtrine_logo_2_blanc_noTitle",
+      logo: "placeholder_icon_square",
       artists: [
         { artistName: "John Doe", mail: null },
         { artistName: "Jane Smith", mail: null },

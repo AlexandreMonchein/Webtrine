@@ -12,7 +12,7 @@ const defaultArgs: BannerDatas = {
   },
   title: "Webtrine",
   subTitle: "Il n'a jamais été aussi simple de confectionner un site",
-  images: [{ name: "banner_1" }],
+  images: [{ name: "placeholder_banner_1" }],
   textPosition: "center-right",
 };
 
@@ -102,9 +102,9 @@ export const Overview: Story = {
           title="Notre portfolio"
           subTitle="Découvrez nos réalisations à travers différents projets"
           images={[
-            { name: "horizontal_image_1" },
-            { name: "horizontal_image_2" },
-            { name: "horizontal_image_3" },
+            { name: "placeholder_banner_1" },
+            { name: "placeholder_banner_2" },
+            { name: "placeholder_banner_3" },
           ]}
           textPosition="center"
           features={{ multi: true, medium: true, mask: true }}

@@ -171,7 +171,7 @@ export const WithImages: Story = {
             text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
           },
         ],
-        imageSrc: "square_image_1",
+        imageSrc: "placeholder_square",
       },
       {
         title: "cardsList h3 card-title data-2",
@@ -180,7 +180,7 @@ export const WithImages: Story = {
             text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
           },
         ],
-        imageSrc: "square_image_2",
+        imageSrc: "placeholder_square",
       },
       {
         title: "cardsList h3 card-title data-3",
@@ -189,7 +189,7 @@ export const WithImages: Story = {
             text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
           },
         ],
-        imageSrc: "square_image_3",
+        imageSrc: "placeholder_square",
       },
     ],
   },
@@ -218,7 +218,7 @@ export const InlineDisplay: Story = {
             text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
           },
         ],
-        imageSrc: "square_image_1",
+        imageSrc: "placeholder_square",
       },
       {
         title: "cardsList h3 card-title data-2",
@@ -227,7 +227,7 @@ export const InlineDisplay: Story = {
             text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
           },
         ],
-        imageSrc: "square_image_2",
+        imageSrc: "placeholder_square",
       },
       {
         title: "cardsList h3 card-title data-3",
@@ -236,7 +236,7 @@ export const InlineDisplay: Story = {
             text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
           },
         ],
-        imageSrc: "square_image_3",
+        imageSrc: "placeholder_square",
       },
       {
         title: "cardsList h3 card-title data-4",
@@ -245,7 +245,7 @@ export const InlineDisplay: Story = {
             text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
           },
         ],
-        imageSrc: "square_image_4",
+        imageSrc: "placeholder_square",
       },
     ],
   },
@@ -274,7 +274,7 @@ export const EvenCount: Story = {
             text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
           },
         ],
-        imageSrc: "square_image_1",
+        imageSrc: "placeholder_square",
       },
       {
         title: "cardsList h3 card-title data-2",
@@ -283,7 +283,7 @@ export const EvenCount: Story = {
             text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
           },
         ],
-        imageSrc: "square_image_2",
+        imageSrc: "placeholder_square",
       },
       {
         title: "cardsList h3 card-title data-3",
@@ -292,7 +292,7 @@ export const EvenCount: Story = {
             text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
           },
         ],
-        imageSrc: "square_image_3",
+        imageSrc: "placeholder_square",
       },
       {
         title: "cardsList h3 card-title data-4",
@@ -301,7 +301,7 @@ export const EvenCount: Story = {
             text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
           },
         ],
-        imageSrc: "square_image_4",
+        imageSrc: "placeholder_square",
       },
       {
         title: "cardsList h3 card-title data-5",
@@ -310,7 +310,7 @@ export const EvenCount: Story = {
             text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
           },
         ],
-        imageSrc: "square_image_1",
+        imageSrc: "placeholder_square",
       },
       {
         title: "cardsList h3 card-title data-6",
@@ -319,7 +319,7 @@ export const EvenCount: Story = {
             text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
           },
         ],
-        imageSrc: "square_image_2",
+        imageSrc: "placeholder_square",
       },
     ],
   },
@@ -348,7 +348,7 @@ export const OddCount: Story = {
             text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
           },
         ],
-        imageSrc: "square_image_1",
+        imageSrc: "placeholder_square",
       },
       {
         title: "cardsList h3 card-title data-2",
@@ -357,7 +357,7 @@ export const OddCount: Story = {
             text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
           },
         ],
-        imageSrc: "square_image_2",
+        imageSrc: "placeholder_square",
       },
       {
         title: "cardsList h3 card-title data-3",
@@ -366,7 +366,7 @@ export const OddCount: Story = {
             text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
           },
         ],
-        imageSrc: "square_image_3",
+        imageSrc: "placeholder_square",
       },
       {
         title: "cardsList h3 card-title data-4",
@@ -375,7 +375,7 @@ export const OddCount: Story = {
             text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
           },
         ],
-        imageSrc: "square_image_4",
+        imageSrc: "placeholder_square",
       },
       {
         title: "cardsList h3 card-title data-5",
@@ -384,7 +384,7 @@ export const OddCount: Story = {
             text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
           },
         ],
-        imageSrc: "square_image_1",
+        imageSrc: "placeholder_square",
       },
     ],
   },

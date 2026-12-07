@@ -13,7 +13,7 @@ const mockStore = configureStore({
   preloadedState: {
     ...initialState,
     client: {
-      name: "showcase",
+      name: "storybook",
       socials: {
         instagram: { link: "https://instagram.com" },
         facebook: { link: "https://facebook.com" },
@@ -59,7 +59,7 @@ const defaultArgs: ClassicNavbarProps = {
   ],
   content: {
     logo: {
-      name: "webtrine_logo_2_blanc_noTitle",
+      name: "placeholder_icon_horizontal",
       shape: "horizontal",
     },
   },

@@ -16,7 +16,7 @@ const mockTestimonials: Testimonial[] = [
     rating: 5,
     content:
       "Une expérience exceptionnelle ! L'équipe a su comprendre nos besoins et livrer un produit de qualité supérieure. Je recommande vivement leurs services.",
-    avatar: "https://i.pravatar.cc/150?img=1",
+    avatar: "/assets/storybook/placeholder_square.webp",
     date: "2024-01-15",
   },
   {
@@ -27,7 +27,7 @@ const mockTestimonials: Testimonial[] = [
     rating: 5,
     content:
       "Professionnel, réactif et créatif. Ils ont transformé notre vision en réalité et ont dépassé toutes nos attentes. Un partenaire de confiance.",
-    avatar: "https://i.pravatar.cc/150?img=2",
+    avatar: "/assets/storybook/placeholder_square.webp",
     date: "2024-01-10",
   },
   {
@@ -38,7 +38,7 @@ const mockTestimonials: Testimonial[] = [
     rating: 4,
     content:
       "Très satisfaite du résultat final. L'équipe a fait preuve d'une grande expertise technique et d'une excellente communication tout au long du projet.",
-    avatar: "https://i.pravatar.cc/150?img=3",
+    avatar: "/assets/storybook/placeholder_square.webp",
     date: "2024-01-05",
   },
   {
@@ -59,7 +59,7 @@ const mockTestimonials: Testimonial[] = [
     rating: 4,
     content:
       "Une collaboration fluide et enrichissante. Ils ont su s'adapter à nos contraintes et proposer des solutions innovantes. Résultat au-delà de nos espérances.",
-    avatar: "https://i.pravatar.cc/150?img=5",
+    avatar: "/assets/storybook/placeholder_square.webp",
     date: "2023-12-20",
   },
 ];

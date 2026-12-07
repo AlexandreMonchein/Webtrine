@@ -13,7 +13,7 @@ const mockStore = configureStore({
   reducer: stateReducer as any,
   preloadedState: {
     client: {
-      name: "showcase",
+      name: "storybook",
       fullName: "Showcase Inc",
       contact: {
         email: "contact@showcase.com",
@@ -76,11 +76,11 @@ export const Default: Story = {
       link: "/book",
     },
     leftImage: {
-      image: "vertical_image_1",
+      image: "placeholder_vertical",
       imageAlt: "Business card",
     },
     rightImage: {
-      image: "vertical_image_1",
+      image: "placeholder_vertical",
       imageAlt: "Studio photo",
     },
     rightText: {
@@ -101,11 +101,11 @@ export const CustomContent: Story = {
       link: "/services",
     },
     leftImage: {
-      image: "service-image",
+      image: "placeholder_vertical",
       imageAlt: "Our services",
     },
     rightImage: {
-      image: "team-photo",
+      image: "placeholder_vertical",
       imageAlt: "Our team",
     },
     rightText: {

@@ -80,10 +80,10 @@ export const Default: Story = {
     template: {
       type: "default",
       inventory: [
-        { imageSrc: "square_image_1", alt: "Image d'accueil 1" },
-        { imageSrc: "square_image_2", alt: "Image d'accueil 2" },
-        { imageSrc: "square_image_3", alt: "Image de description 1" },
-        { imageSrc: "square_image_1", alt: "Image de description 2" },
+        { imageSrc: "placeholder_square", alt: "Image d'accueil 1" },
+        { imageSrc: "placeholder_square", alt: "Image d'accueil 2" },
+        { imageSrc: "placeholder_square", alt: "Image de description 1" },
+        { imageSrc: "placeholder_square", alt: "Image de description 2" },
       ],
       features: {
         canFullScreen: false,
@@ -105,10 +105,13 @@ export const LogoGallery: Story = {
     template: {
       type: "logo",
       inventory: [
-        { imageSrc: "clients/dipaolo", alt: "Client DiPaolo" },
-        { imageSrc: "clients/chillpaws", alt: "Client DiPaolo" },
         {
-          imageSrc: "icons/webtrine_logo_2_blanc_noTitle",
+          imageSrc: "clients/placeholder_icon_horizontal",
+          alt: "Client DiPaolo",
+        },
+        { imageSrc: "clients/placeholder_icon_square", alt: "Client DiPaolo" },
+        {
+          imageSrc: "icons/placeholder_icon_vertical",
           alt: "Logo Webtrine",
         },
       ],

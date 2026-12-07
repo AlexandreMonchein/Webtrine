@@ -13,7 +13,7 @@ const mockStore = configureStore({
   preloadedState: {
     ...initialState,
     client: {
-      name: "showcase", // Nom du client pour les assets
+      name: "storybook", // Nom du client pour les assets
     },
   },
 });
@@ -189,7 +189,7 @@ type Story = StoryObj<ModernNavbarProps>;
 export const Default: Story = {
   args: {
     logo: {
-      name: "logo_chillpaws_color_2",
+      name: "placeholder_icon_horizontal",
       alt: "modernNavbar img alt data-1",
     },
     navigationItems: mockNavigationItems,

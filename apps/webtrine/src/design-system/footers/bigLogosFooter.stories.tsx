@@ -12,7 +12,7 @@ const createMockStore = (socials = {}) => {
     reducer: stateReducer,
     preloadedState: {
       ...initialState,
-      client: { name: "showcase", socials },
+      client: { name: "storybook", socials },
     } as any,
   });
 };
@@ -88,7 +88,7 @@ const defaultArgs: BigLogosFooterProps = {
   },
   logos: [
     {
-      name: "banner_1",
+      name: "placeholder_icon_square",
       alt: "Logo partenaire",
     },
   ],
@@ -162,9 +162,9 @@ export const AvecPlusieursLogos: Story = {
   args: {
     ...defaultArgs,
     logos: [
-      { name: "banner_1", alt: "Logo Partenaire 1" },
+      { name: "placeholder_icon_horizontal", alt: "Logo Partenaire 1" },
       {
-        name: "banner_1",
+        name: "placeholder_icon_vertical",
         alt: "Logo Partenaire 2",
         url: "https://partner2.com",
       },

@@ -11,7 +11,7 @@ const mockStore = configureStore({
   reducer: stateReducer,
   preloadedState: {
     ...initialState,
-    client: { name: "showcase" },
+    client: { name: "storybook" },
   } as any,
 });
 
@@ -20,7 +20,7 @@ const defaultArgs: ContactBannerProps = {
     title: "NOTRE ESPACE",
     media: {
       type: "image",
-      src: "/assets/showcase/banner_1.webp",
+      src: "/assets/storybook/placeholder_banner_1_1920x1080.webp",
       alt: "Image de bannière",
     },
     infoTitle: "INFORMATIONS",

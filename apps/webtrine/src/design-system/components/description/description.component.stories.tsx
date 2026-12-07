@@ -26,7 +26,7 @@ const defaultArgs = {
   ],
   images: [
     {
-      name: "square_image_1",
+      name: "placeholder_square",
       alt: "Image illustrant notre approche",
       focusable: false,
     },
@@ -141,7 +141,7 @@ export const Overview: Story = {
         title="Passez à l'action"
         images={[
           {
-            name: "vertical_image_1",
+            name: "placeholder_vertical",
             alt: "Illustration pour l'appel à l'action",
             focusable: false,
           },

@@ -75,7 +75,7 @@ export const Default: Story = {
     datas: {
       media: {
         type: "image",
-        src: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=800",
+        src: "/assets/storybook/placeholder_horizontal.webp",
         alt: "Image de présentation",
       },
       title: "Qui suis-je ?",
@@ -110,7 +110,7 @@ export const ShortContent: Story = {
     datas: {
       media: {
         type: "image",
-        src: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800",
+        src: "/assets/storybook/placeholder_horizontal.webp",
         alt: "Équipe de travail",
       },
       title: "Description courte",
@@ -127,7 +127,7 @@ export const LongContent: Story = {
     datas: {
       media: {
         type: "image",
-        src: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800",
+        src: "/assets/storybook/placeholder_horizontal.webp",
         alt: "Espace de travail",
       },
       title: "Description détaillée",
@@ -144,7 +144,7 @@ export const CustomTitle: Story = {
     datas: {
       media: {
         type: "image",
-        src: "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800",
+        src: "/assets/storybook/placeholder_horizontal.webp",
         alt: "Studio créatif",
       },
       title: "Notre Histoire et Notre Passion",

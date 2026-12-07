@@ -133,7 +133,7 @@ export const Default: Story = {
       {
         alt: "Logo entreprise cliente: Di Paolo",
         link: "https://www.labodipaolo.com",
-        src: "dipaolo",
+        src: "placeholder_icon_horizontal",
       },
     ],
   },
@@ -156,7 +156,7 @@ export const WithSubtitle: Story = {
       {
         alt: "Logo entreprise cliente: Di Paolo - Laboratoire pharmaceutique",
         link: "https://www.labodipaolo.com",
-        src: "dipaolo",
+        src: "placeholder_icon_horizontal",
       },
     ],
   },
@@ -179,28 +179,28 @@ export const MultipleImages: Story = {
       {
         alt: "Logo entreprise cliente: Di Paolo - Laboratoire pharmaceutique",
         link: "https://www.labodipaolo.com",
-        src: "dipaolo",
+        src: "placeholder_icon_horizontal",
       },
       // Exemples avec placeholder pour démonstration du défilement
       {
         alt: "Logo client - Entreprise technologique",
         link: "#",
-        src: "dipaolo", // Réutilisation pour la demo
+        src: "placeholder_icon_square",
       },
       {
         alt: "Logo partenaire - Agence créative",
         link: "#",
-        src: "dipaolo", // Réutilisation pour la demo
+        src: "placeholder_icon_square",
       },
       {
         alt: "Logo client - Start-up innovante",
         link: "#",
-        src: "dipaolo", // Réutilisation pour la demo
+        src: "placeholder_icon_vertical",
       },
       {
         alt: "Logo partenaire - Grande entreprise",
         link: "#",
-        src: "dipaolo", // Réutilisation pour la demo
+        src: "placeholder_icon_vertical",
       },
     ],
   },

@@ -13,7 +13,7 @@ const mockStore = configureStore({
   preloadedState: {
     ...initialState,
     client: {
-      name: "showcase",
+      name: "storybook",
       socials: {
         instagram: {
           link: "https://instagram.com/showcase",
@@ -65,7 +65,7 @@ type Story = StoryObj<typeof ClassicFooter>;
 // Args par défaut pour réutilisation
 const defaultArgs: ClassicFooterProps = {
   logo: {
-    name: "banner_1",
+    name: "placeholder_icon_square",
     shape: "square",
     alt: "Logo Showcase",
     link: "/",
@@ -85,7 +85,7 @@ export const Overview: Story = {
         <h3>Footer avec logo horizontal</h3>
         <ClassicFooter
           logo={{
-            name: "banner_1",
+            name: "placeholder_icon_horizontal",
             shape: "horizontal",
             alt: "Logo Showcase Horizontal",
             link: "/",
@@ -112,7 +112,7 @@ export const AvecLogoCarré: Story = {
 export const AvecLogoHorizontal: Story = {
   args: {
     logo: {
-      name: "banner_1",
+      name: "placeholder_icon_horizontal",
       shape: "horizontal",
       alt: "Logo Showcase Horizontal",
       link: "/",

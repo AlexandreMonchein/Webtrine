@@ -14,7 +14,7 @@ const mockStore = configureStore({
   preloadedState: {
     ...initialState,
     client: {
-      name: "showcase",
+      name: "storybook",
     },
   },
 });
@@ -72,7 +72,7 @@ const defaultLinks = [
  */
 export const Default: Story = {
   args: {
-    logo: "logo_chillpaws_color_2",
+    logo: "placeholder_icon_horizontal",
     links: defaultLinks,
     activePath: "/",
   },
