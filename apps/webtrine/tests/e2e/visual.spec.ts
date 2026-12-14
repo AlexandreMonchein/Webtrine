@@ -306,6 +306,9 @@ test.describe("Visual Regression Tests", () => {
                 mask: mapMasks.length > 0 ? mapMasks : undefined,
                 // VISUAL_MAX_DIFF_PIXELS=0 for refactors that must stay pixel-identical
                 maxDiffPixels: Number(process.env.VISUAL_MAX_DIFF_PIXELS ?? 3000),
+                // Strict runs also drop the per-pixel color tolerance (default 0.2),
+                // otherwise small color shifts pass unnoticed
+                threshold: process.env.VISUAL_MAX_DIFF_PIXELS ? 0 : 0.2,
               });
             }
           });
