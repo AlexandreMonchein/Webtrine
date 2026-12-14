@@ -304,7 +304,8 @@ test.describe("Visual Regression Tests", () => {
                 animations: "disabled" as const,
                 timeout: 30000,
                 mask: mapMasks.length > 0 ? mapMasks : undefined,
-                maxDiffPixels: 3000, // Strict validation (detects real visual regressions)
+                // VISUAL_MAX_DIFF_PIXELS=0 for refactors that must stay pixel-identical
+                maxDiffPixels: Number(process.env.VISUAL_MAX_DIFF_PIXELS ?? 3000),
               });
             }
           });
