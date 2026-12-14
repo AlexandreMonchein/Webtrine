@@ -76,7 +76,7 @@ These go into `apps/webtrine/DESIGN.md` and `apps/webtrine/.impeccable/design.js
 - **`brand`:** navbar, footer, and full-width brand sections.
 - **`accent`:** CTAs, links, section titles, and icons that should stand out.
 - **`white` and `black`:** text and cards.
-- **`utility-*`:** status messages only: errors, success, warnings, info. Never interactive elements.
+- **`utility-*`:** status messages only: errors, success, warnings, info. Never interactive elements. One exception: rating stars keep `utility-3`.
 - **Shades without a token:** derive them inside the component with `color-mix()`. Never add a new token for one.
 
 ### `alternateBackground`
@@ -94,8 +94,10 @@ Hover and focus states may change; they are not covered by the pixel-identical r
 | Element | Hover |
 |---|---|
 | Accent-filled button | Background `color-mix(in oklch, var(--theme-color-accent) 85%, var(--theme-color-on-accent))`. That darkens a light accent and lightens a dark one, so apt235's black button still shows a hover. Text is `on-accent`, computed from the base accent, so it doesn't flip on hover |
-| Link on a light background | Underline |
-| Link on a brand background: navbar links, submenu, sidebar (`classicNavbar.module.css:85-89, 135-139, 270-273`), footer links (`bigLogosFooter`) | Text color unchanged; a 2px underline in `accent` |
+| Link inside text (`description .text a`) | At rest, the text and a 1px underline use `color-mix(in oklch, var(--theme-color-accent) 80%, var(--theme-color-black))`. On hover, the underline grows into a full fill in `accent` (100%), with `on-accent` text |
+| Gallery description link (`gallery .galleryDescription a`) | Keeps `accent` text and underline at rest. The hover text becomes `on-accent` |
+| Brand-filled button (`actionCardsList .actionCardButton`, `callToAction .primary`) | Background `hover-fill`; text `black` |
+| Link on a brand background: navbar links, submenu, sidebar (`classicNavbar.module.css:85-89, 135-139, 270-273`), footer links (`bigLogosFooter`) | Text color unchanged; a 2px underline in `accent`. Submenu link text becomes `white`, because the submenu background becomes `brand` (see the bug fixes) |
 | Light element: FAQ tabs and accordion headers, contact options, cards, table rows, the back-to-top button | Background `hover-fill`; text `black` |
 | Focus | The global focus style in `globalStyle.css`. Component-level focus outlines in `utility-4` or `foreground-2` are removed |
 
@@ -108,15 +110,15 @@ Every use maps to the new token that resolves to the same hex for every customer
 | `primary` | `white` | – |
 | `tertiary` | `black` | – |
 | `secondary` | `brand` | `doubleImageDescription.module.css:80` (a light text block, rendered only by apt235) becomes `surface-alt`. Same hex |
-| `quaternary` | `accent` | – |
+| `quaternary` | `accent` | Muted grey text for apt235 becomes `color-mix(in srgb, var(--theme-color-black) 60%, transparent)`, exactly `#666666` on white: `tattooContact.module.css:276` (placeholder) and `clearGlassNavbar.module.css:215,220` (open-menu hover and active link). `artistDescription .button` and `callToAction .secondary` become accent buttons |
 | `quinary` | hover rules (it is used only in hover rules) | `callToAction.module.css:35` (`.primary`, never rendered) becomes `brand` with `white` text |
-| `hover` | hover rules | `bigLogosFooter.module.css:209` uses it as a static text color and becomes `surface-alt`. Same hex for chillpaws, the only customer rendering it |
-| `background-1` | `surface` | In hover and focus rules it becomes `hover-fill` |
+| `hover` | hover rules | Used as a static color, it becomes `accent` (the same hex for every customer that renders it): `allInOne.module.css:22`, `leafletMap.module.css:11,57`, `numberedList.module.css:19`, `display.module.css:16`, `testimonialQuote.module.css:202`. `testimonialQuote.module.css:177` (stars) becomes `utility-3`. `bigLogosFooter.module.css:209` becomes `surface-alt` (same hex for chillpaws, the only customer rendering it) |
+| `background-1` | `surface` | In hover and focus rules it becomes `hover-fill`. Used as a text color on a filled button (`tattooContact.module.css:447`) it becomes `white` |
 | `background-2` | `surface-alt` | `classicButton.module.css:26` becomes `white` |
 | `background-3` | `white` | – |
 | `foreground-1` | `accent` | – |
 | `foreground-2` | `black` | `imageList.module.css:160` (focus) moves to the global focus style |
-| `utility-4` on interactive elements: `allInOne.module.css:71,86`, `description .buttonLink`, `modernNavbar`, `multiplePrices`, `testimonialQuote` | `accent`, with `on-accent` text on fills | `dataTable.module.css:73,105,112,169` (focus outlines) move to the global focus style |
+| `utility-4` on interactive elements: `allInOne.module.css:71,86`, `description .buttonLink`, `modernNavbar`, `multiplePrices`, `testimonialQuote`, `testimonial.module.css:88,112,216,220`, `example.module.css:38` | `accent`, with `on-accent` text on fills | `description .text a` follows the inline-link rule. The focus outlines (`dataTable.module.css:73,105,112,169,176`, `testimonial.module.css:225`, `testimonialQuote.module.css:211`, `modernNavbar.module.css`) move to the global focus style. `utility-3` keeps the rating stars (`testimonial.module.css:157`) |
 
 The one inline style, `classicFooter.component.tsx:79` (`foreground-1`), becomes `accent`.
 
@@ -127,10 +129,10 @@ Only these differences may appear in the screenshot comparison. Everything else 
 | Customer | What changes |
 |---|---|
 | apt235 | The "Leave us a review" button and the Instagram handles on the Artists page go from `#666666` to black |
-| chillpaws | Price-table rows on `/tarifs` go from `#fff4e6` to white |
+| chillpaws | Price-table rows on `/tarifs` go from `#fff4e6` to white. The active testimonial dot on the home page goes from blue to accent brown |
 | dipaolo | The `display` icon goes from `orange` (`#FFA500`) to accent `#FF9D00`. The contact form button text goes from white to black |
-| webtrine | The `allInOne` price text and button go from blue to gold, with black button text. The contact form button text goes from white to black |
-| showcase | Same as webtrine. Also: section titles (`description .sectionTitle`) and the footer site reference go from black to gold, and the "Aller au formulaire de contact" button text goes from navy to black |
+| webtrine | The `allInOne` price text and button go from blue to gold, with black button text. The contact form button text goes from white to black. Links inside text (`/presentation`, `/accessibilite`) go from blue to `#b67815` (accent at 80%) |
+| showcase | Same as webtrine. Also: every title that used `foreground-1` (`description .sectionTitle`, `imageList .title`, `dataTable .tableTitle`) and the footer site reference go from black to gold, and the "Aller au formulaire de contact" button text goes from navy to black |
 
 Everyone's hover and focus states change according to the hover rules.
 
@@ -149,7 +151,7 @@ After the change:
 
 All three show up only after an interaction, so the static render doesn't move.
 
-- **`classicNavbar.module.css:107`** uses `--color-secondary`, which is defined nowhere, so the submenu background is transparent. It becomes `brand`.
+- **`classicNavbar.module.css:107`** uses `--color-secondary`, which is defined nowhere, so the submenu background is transparent. It becomes `brand`, and the submenu link text becomes `white` so it stays readable. No customer config uses submenus today.
 - **`tattooContact.module.css:287,325,359,387`** use `rgba(var(--theme-color-primary), …)`. A hex value inside `rgba()` is invalid CSS, so these focus shadows never applied. They get deleted: the global focus style already covers focus.
 - **`tattooContact.module.css:570`** (`.errorItem`) has the same bug. It becomes `color-mix(in srgb, var(--theme-color-utility-1) 10%, transparent)`.
 
@@ -175,7 +177,7 @@ All three show up only after an interaction, so the static render doesn't move.
    - Add `maxDiffPixels: Number(process.env.VISUAL_MAX_DIFF_PIXELS ?? 3000)`, then run `VISUAL_MAX_DIFF_PIXELS=0 pnpm test:e2e:all`.
    - Each difference is either in [Approved render changes](#approved-render-changes) or gets fixed.
    - The apt235 Artists carousel autoplays. Differences from it are checked by eye in the report.
-3. **No old names left.** This grep returns nothing in `apps/` and `docs/`, apart from this spec: `rg -n 'theme-color-(primary|secondary|tertiary|quaternary|quinary|hover|background-|foreground-)'`.
+3. **No old names left.** This grep returns nothing in `apps/` and `docs/`, apart from this spec: `rg -n 'theme-color-(primary|secondary|tertiary|quaternary|quinary|hover|background-[0-9]|foreground-[0-9])([^-a-z0-9]|$)'`.
 4. **Checks pass:** `pnpm typecheck`, `pnpm test`, `pnpm lint`, `pnpm build:storybook`, and the simulator's tests.
 
 ## Out of scope (follow-ups)
