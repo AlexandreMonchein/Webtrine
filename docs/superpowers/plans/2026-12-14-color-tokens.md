@@ -46,6 +46,9 @@ with:
 ```ts
                 // VISUAL_MAX_DIFF_PIXELS=0 for refactors that must stay pixel-identical
                 maxDiffPixels: Number(process.env.VISUAL_MAX_DIFF_PIXELS ?? 3000),
+                // Strict runs also drop the per-pixel color tolerance (default 0.2),
+                // otherwise small color shifts pass unnoticed
+                threshold: process.env.VISUAL_MAX_DIFF_PIXELS ? 0 : 0.2,
 ```
 
 - [ ] **Step 2: Check that Playwright still parses the spec**
@@ -81,7 +84,20 @@ Expected: whatever the repo reports today. Task 13 compares against this file.
 Run: `pnpm test:e2e:all:update`
 Expected: every test passes, and `apps/webtrine/tests/e2e/visual.spec.ts-snapshots/` is refreshed (about 190 PNG files). Then free port 3000.
 
-- [ ] **Step 4: Find pages that differ with no code change**
+- [ ] **Step 4: Prove that strict mode catches a 1-step color change**
+
+Temporarily change chillpaws' navbar color by one step, run strict, then restore:
+
+```bash
+perl -pi -e 's/"theme-color-secondary": "#562F0C"/"theme-color-secondary": "#562F0D"/' apps/webtrine/config/customer/chillpaws/style.config.json
+VISUAL_MAX_DIFF_PIXELS=0 pnpm test:e2e:chillpaws; echo "exit=$?"
+git checkout -- apps/webtrine/config/customer/chillpaws/style.config.json
+git status --short
+```
+
+Expected: the visual snapshot test fails on every chillpaws page (the navbar is `secondary`), `exit=1`, and the last command shows only `?? .impeccable/`. If the run passes instead, stop: strict mode is not strict, and every later comparison would be meaningless. Free port 3000.
+
+- [ ] **Step 5: Find pages that differ with no code change**
 
 Run each customer in strict mode and open its report (see "Before you start"):
 
